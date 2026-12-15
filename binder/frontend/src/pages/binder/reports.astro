@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { BinderReports } from '../../components/binder/Reports';
+---
+<BaseLayout title="Reports">
+  <BinderReports client:only="react" />
+</BaseLayout>

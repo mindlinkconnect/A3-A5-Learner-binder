@@ -1,0 +1,65 @@
+{
+  "shell": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "paidTitle": "You've reached your plan's limit",
+    "paidBody": "This page is a paid feature. Upgrade your plan to keep using it, or wait for your limit to refill.",
+    "seePlans": "See plans",
+    "collapseMenu": "Collapse menu",
+    "supportChat": "Support Chat",
+    "myProfile": "My Profile",
+    "logout": "Logout",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode",
+    "apps": "Apps",
+    "switchAppsFailed": "Could not switch apps."
+  },
+  "search": {
+    "open": "Search (Ctrl K)",
+    "button": "Search...",
+    "askAi": "Use AI Assistance",
+    "askAiShort": "Ask AI",
+    "placeholder": "Search data you have access to…",
+    "clear": "Clear search",
+    "minChars": "Type at least 2 characters to search…",
+    "permissionNote": "Only data you have permission to access will appear.",
+    "noResults": "No results for \"{{q}}\"",
+    "tryDifferent": "Try a different keyword or check your permissions.",
+    "footer": "Results based on your access permissions",
+    "navigate": "navigate",
+    "openResult": "open",
+    "permEdit": "Edit",
+    "permArchive": "Archive",
+    "permView": "View"
+  },
+  "team": {
+    "label": "Team",
+    "new": "New team",
+    "newName": "New team name",
+    "add": "Add team",
+    "addFailed": "Could not add the team"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "unread": "Unread",
+    "read": "Read",
+    "archived": "Archived",
+    "all": "All",
+    "emptyUnread": "All caught up!",
+    "emptyArchived": "Nothing archived.",
+    "empty": "No notifications.",
+    "viewAll": "View all notifications",
+    "open": "Open",
+    "markRead": "Mark read",
+    "archive": "Archive",
+    "unarchive": "Unarchive"
+  },
+  "language": {
+    "title": "Language",
+    "desc": "The language of the app's menus and messages. It follows you to every device.",
+    "label": "Language",
+    "saved": "Language saved."
+  }
+}

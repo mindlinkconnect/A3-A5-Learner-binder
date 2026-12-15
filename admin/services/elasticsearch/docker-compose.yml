@@ -1,0 +1,17 @@
+# Global search index for the backend. Start with: docker compose -f elasticsearch/docker-compose.yml up -d
+# Then set ELASTICSEARCH_URL=http://127.0.0.1:9200 in backend/.env. Security is off, so the port listens on this machine only.
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      # Otherwise the heap is sized from all the memory Docker has.
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+volumes:
+  es-data:

@@ -1,0 +1,27 @@
+﻿---
+import Page from '../components/dashboard/page.tsx';
+import { RoleGuard } from '../components/auth/RoleGuard';
+import '../styles/global.css';
+import AppShell from '../components/pwa/AppShell.astro';
+const { title = "My site"} = Astro.props;
+const subdomain = Astro.locals.subdomain ?? '';
+// The POS pages can be installed as an app (PC, tablet, phone); the other apps aren't offered.
+const installablePos = Astro.url.pathname === '/pos' || Astro.url.pathname.startsWith('/pos/');
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Light by default; apply a saved dark choice before first paint. -->
+    <script is:inline>try { var c = document.documentElement.classList; if (localStorage.getItem('theme') === 'dark') c.add('dark'); var t = localStorage.getItem('text-size'); if (t === 'large' || t === 'larger') c.add('text-' + t); if (localStorage.getItem('reduce-motion') === '1') c.add('reduce-motion') } catch {}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {installablePos && <AppShell />}
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+  </head>
+  <body class="antialiased font-sans w-full h-screen overflow-hidden">
+    <RoleGuard client:load />
+    <Page subdomain={subdomain} client:load>
+      <slot />
+    </Page>
+  </body>
+</html>

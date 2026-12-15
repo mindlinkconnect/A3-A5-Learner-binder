@@ -1,0 +1,10 @@
+{
+  "name": "@tracker/ui",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The shared web components, layout, stores and API client (@tracker/ui): admin's own, and every other app's web app links this folder.",
+  "exports": {
+    "./*": "./*"
+  }
+}

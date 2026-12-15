@@ -1,0 +1,9 @@
+﻿---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import CustomerSupport from '@tracker/ui/components/security/CustomerSupport.tsx';
+---
+<BaseLayout title="Customer Support" description="Role-gated customer support chat with team transfer functionality.">
+  <div class="flex flex-col h-full bg-background overflow-hidden p-5">
+    <CustomerSupport client:only="react" />
+  </div>
+</BaseLayout>

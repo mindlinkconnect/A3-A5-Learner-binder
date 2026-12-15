@@ -1,0 +1,239 @@
+/**
+ * ================= PLATFORM (auth policy, notifications, branches, payments,
+ * audit, customer service) =================
+ * Existing models moved verbatim from schema.prisma, except:
+ * - Branch gains nullable company_id
+ */
+
+enum PaymentStatus {
+  pending
+  paid
+  failed
+  refunded
+}
+
+enum PaymentMethod {
+  cash
+  card
+  bank_transfer
+  online
+}
+
+/// Singleton (id "singleton") — login & session policy enforced at authentication time
+model AuthPolicy {
+  id                 String    @id @default("singleton")
+  max_login_attempts Int       @default(5)
+  lockout_minutes    Int       @default(15)
+  /// JWT lifetime in hours (168 = 7 days)
+  session_hours      Int       @default(168)
+  allow_signup       Boolean   @default(true)
+  /// Two-step sign-in: which methods people may set up (those already set up keep working when one is turned off)
+  allow_totp         Boolean   @default(true)
+  allow_email_2fa    Boolean   @default(true)
+  /// "Can't use your app? Send a code by email" for authenticator users at sign-in
+  allow_email_fallback Boolean @default(true)
+  /// How many one-time backup codes each person gets (5 to 20)
+  backup_code_count  Int       @default(10)
+  /// 2-step is required from this rank for companies that haven't set their own rule; null = not required
+  require_2fa_min_rank Int?
+  updated_at         DateTime? @updatedAt
+
+  @@map("auth_policies")
+}
+
+/// Singleton (id "singleton") — platform-wide defaults (/settings/general)
+model PlatformSettings {
+  id               String    @id @default("singleton")
+  /// IANA timezone a new company starts with (HR and therapy read times in the company's timezone)
+  company_timezone String    @default("UTC") @db.VarChar(64)
+  /// UI languages people may choose (codes from core/auth/language.ts); null = every language the apps ship
+  enabled_languages Json?
+  /// What new accounts and the sign-in page start in, and what anyone on a switched-off language falls back to
+  default_language String    @default("en") @db.VarChar(10)
+  updated_at       DateTime? @updatedAt
+
+  @@map("platform_settings")
+}
+
+model SystemNotification {
+  id              String    @id @default(uuid())
+  title           String?   @db.VarChar(255)
+  message         String?   @db.Text
+  type            String?   @default("info") @db.VarChar(20) // info | success | warning | error
+  url             String?   @db.VarChar(500) // click-to-redirect URL
+  // Targeting — mutually exclusive scopes
+  scope           String?   @default("all") @db.VarChar(20) // all | group | role | self
+  target_user_id  String?   @db.VarChar(191) // scope=self: one user
+  target_group_id Json? // scope=group|role: array of group IDs
+  target_role_id  Json? // scope=role: array of role IDs
+  data            Json?
+  created_by      String?   @db.VarChar(191)
+  created_at      DateTime? @default(now())
+
+  reads NotificationRead[]
+
+  @@map("system_notifications")
+}
+
+// Per-user read/archive state (sparse — only created when user reads or archives)
+model NotificationRead {
+  id              String             @id @default(uuid())
+  notification_id String
+  notification    SystemNotification @relation(fields: [notification_id], references: [id], onDelete: Cascade)
+  user_id         String             @db.VarChar(191)
+  is_read         Boolean            @default(true)
+  is_archived     Boolean            @default(false)
+  read_at         DateTime           @default(now())
+
+  @@unique([notification_id, user_id])
+  @@map("notification_reads")
+}
+
+/// A team: splits a company's data (DB connections, APIs, webhooks, API keys) and who sees it. Company-wide like
+/// Department and Location, so every app (group) sees the same teams; roles from any app link to them via RoleBranch.
+/// A team is not a place: where people work is a Location.
+model Branch {
+  id String @id @default(uuid())
+
+  // Tenancy retrofit: nullable now, backfilled by seed-erp, required later
+  company_id String?
+  company    Company? @relation(fields: [company_id], references: [id], onDelete: SetNull)
+
+  name       String    @db.VarChar(100)
+  code       String?   @db.VarChar(50)
+  address    String?   @db.VarChar(255)
+  is_active  Boolean   @default(true)
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  roles           RoleBranch[]
+  members         MemberBranch[]
+
+  @@unique([company_id, code])
+  @@index([company_id])
+  @@map("branches")
+}
+
+model Payment {
+  id      String @id @default(uuid())
+  user_id String
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  amount    Decimal       @db.Decimal(12, 2)
+  currency  String        @default("USD") @db.VarChar(10)
+  method    PaymentMethod @default(cash)
+  status    PaymentStatus @default(pending)
+  reference String?       @db.VarChar(100)
+  notes     String?       @db.Text
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  @@map("payments")
+}
+
+model RoleBranch {
+  id         String       @id @default(uuid())
+  role_id    String
+  role       SecurityRole @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  branch_id  String
+  branch     Branch       @relation(fields: [branch_id], references: [id], onDelete: Cascade)
+  created_at DateTime?    @default(now())
+
+  @@unique([role_id, branch_id])
+  @@map("role_branches")
+}
+
+model Announcement {
+  id         String    @id @default(uuid())
+  title      String    @db.VarChar(150)
+  content    String    @db.Text
+  type       String    @default("info") @db.VarChar(30)
+  is_active  Boolean   @default(true)
+  starts_at  DateTime?
+  ends_at    DateTime?
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  created_by String
+  creator    User      @relation(fields: [created_by], references: [id], onDelete: Cascade)
+
+  @@map("announcements")
+}
+
+model CustomerServiceSettings {
+  id                String    @id @default("singleton")
+  view_role_ids     Json      @default("[]")
+  transfer_role_ids Json      @default("[]")
+  created_at        DateTime? @default(now())
+  updated_at        DateTime? @updatedAt
+
+  @@map("customer_service_settings")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  /// ID of the user who performed the action (null if system)
+  actor_id     String?
+  /// Active company when it happened (null = platform-wide or before this column existed)
+  company_id   String?  @db.VarChar(36)
+  /// Denormalised display name — "First Last (username)"
+  actor_name   String   @default("") @db.VarChar(200)
+  /// create | update | delete | archive | view | sign | amend | void | export | release
+  action       String   @db.VarChar(20)
+  /// Model/entity type e.g. "User", "Branch", "SecurityRole"
+  entity       String   @db.VarChar(100)
+  entity_id    String?  @db.VarChar(36)
+  /// Human-readable label for the affected record
+  target_label String   @default("") @db.VarChar(255)
+  /// Navigable URL path e.g. /security/users/view/<id>
+  route_path   String?  @db.VarChar(200)
+  /// Optional JSON diff { before: {}, after: {} }
+  changes      Json?
+  ip_address   String?  @db.VarChar(50)
+  created_at   DateTime @default(now())
+
+  @@index([actor_id])
+  @@index([company_id, created_at])
+  @@index([entity])
+  @@index([created_at])
+  @@map("audit_logs")
+}
+
+/// A saved database connection (Instance > Database), private to one team; branch_id null = individual workspace.
+/// Password and connection string are sealed in `secret` with PROVIDER_SECRET_KEY (AES-GCM).
+/// A named group of saved API requests (Instance > API), private to one team; branch_id null = individual workspace.
+/// A saved request of an API collection: an HTTP call, an S3 bucket listing, or a server folder listing.
+/// The auth secret and headers are sealed in `secret` with PROVIDER_SECRET_KEY (AES-GCM).
+/// What AI chat, OCR and MCP tools may read from a connection, chosen by the connection's owner. Nothing else is readable.
+/// column_name empty = the whole table (every column, later ones too); otherwise just that column.
+/// Empty strings rather than NULL so the unique key holds (MySQL lets NULLs repeat).
+/// A custom inbound webhook (Instance > Webhook), private to one team; branch_id null = individual workspace.
+/// Anything calling /hooks/<token> runs its steps in order, then gets the templated response.
+/// One call to a webhook, as received and answered. Only the newest ones are kept.
+/// A server-sent event stream (Instance > Server-sent events), private to one team; branch_id null = individual workspace.
+/// Anyone with /events/<token> can listen; a POST there with the publish key sends an event to everyone listening. Events aren't stored.
+/// One run of an app's AI worker job (modules/aiworker): what it found, what it drafted, who it told
+model AiWorkerRun {
+  id          String    @id @default(uuid())
+  company_id  String    @db.VarChar(36)
+  /// pos | ops | hr | finance | sales
+  app         String    @db.VarChar(20)
+  job         String    @db.VarChar(40)
+  /// schedule | manual
+  trigger     String    @db.VarChar(10)
+  /// ok | failed
+  status      String    @db.VarChar(10)
+  title       String    @db.VarChar(160)
+  summary     String    @db.Text
+  findings    Json?
+  drafts      Json?
+  ai_used     Boolean   @default(false)
+  notified    Int       @default(0)
+  error       String?   @db.VarChar(500)
+  run_as      String?   @db.VarChar(36)
+  started_at  DateTime  @default(now())
+  finished_at DateTime?
+
+  @@index([company_id, app, job, started_at])
+  @@map("ai_worker_runs")
+}

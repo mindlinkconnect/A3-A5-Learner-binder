@@ -1,0 +1,18 @@
+---
+import { FamilyInvite } from '../components/binder/Family';
+import '@tracker/ui/styles/global.css';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Family app invite</title>
+  </head>
+  <body class="antialiased min-h-screen relative bg-background flex items-center justify-center font-sans tracking-tight">
+    <main class="relative z-10 flex w-full items-center justify-center px-4 py-12">
+      <FamilyInvite client:only="react" />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+# The build context is the folder that holds the app folders: send only admin's backend and shared UI, and binder.
+*
+!admin/backend
+!admin/frontend/src/ui
+!binder
+**/node_modules
+**/dist
+**/.env
+**/*.log
+admin/backend/src/platform/generated
+admin/services
+binder/mobile
+binder/edge-vision

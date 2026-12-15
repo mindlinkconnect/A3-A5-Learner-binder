@@ -1,0 +1,2764 @@
+{
+ "Query": {
+  "abcAnalysis": [
+   "ops"
+  ],
+  "accountMappings": [
+   "finance"
+  ],
+  "accounts": [
+   "finance"
+  ],
+  "activeAnnouncements": [
+   "admin"
+  ],
+  "activeOrg": [
+   "admin"
+  ],
+  "aiApiKeys": [
+   "mcp"
+  ],
+  "aiComboMemories": [
+   "mcp"
+  ],
+  "aiComboMemorySessions": [
+   "mcp"
+  ],
+  "aiComboMemoryTurns": [
+   "mcp"
+  ],
+  "aiComboRun": [
+   "mcp"
+  ],
+  "aiCombos": [
+   "mcp"
+  ],
+  "aiFacts": [
+   "mcp"
+  ],
+  "aiFactSettings": [
+   "mcp"
+  ],
+  "aiProviderCatalog": [
+   "mcp"
+  ],
+  "aiProviderConnections": [
+   "mcp"
+  ],
+  "aiProviderQuotas": [
+   "mcp"
+  ],
+  "aiRedeemCodes": [
+   "mcp"
+  ],
+  "aiSkills": [
+   "mcp"
+  ],
+  "aiUsagePlans": [
+   "mcp"
+  ],
+  "aiWorker": [
+   "finance",
+   "ops",
+   "sales",
+   "hr",
+   "pos"
+  ],
+  "allNotifications": [
+   "admin"
+  ],
+  "apAging": [
+   "finance"
+  ],
+  "apiCollections": [
+   "mcp"
+  ],
+  "arAging": [
+   "finance"
+  ],
+  "assetReport": [
+   "finance"
+  ],
+  "attendanceDevices": [
+   "hr"
+  ],
+  "attendanceEvents": [
+   "hr"
+  ],
+  "attendanceSummary": [
+   "hr"
+  ],
+  "auditLogs": [
+   "admin"
+  ],
+  "auditLogsCount": [
+   "admin"
+  ],
+  "authPolicy": [
+   "admin"
+  ],
+  "balanceSheet": [
+   "finance"
+  ],
+  "bankAccounts": [
+   "finance"
+  ],
+  "bankReconciliations": [
+   "finance"
+  ],
+  "bankTransactions": [
+   "finance"
+  ],
+  "billsOfMaterials": [
+   "ops"
+  ],
+  "binderA3": [
+   "binder"
+  ],
+  "binderAiSetting": [
+   "binder"
+  ],
+  "binderAudit": [
+   "binder"
+  ],
+  "binderBreakGlassReviews": [
+   "binder"
+  ],
+  "binderCasaProgress": [
+   "binder"
+  ],
+  "binderCaseload": [
+   "binder"
+  ],
+  "binderCe": [
+   "binder"
+  ],
+  "binderCeTeacher": [
+   "binder"
+  ],
+  "binderChronology": [
+   "binder"
+  ],
+  "binderClass": [
+   "binder"
+  ],
+  "binderClasses": [
+   "binder"
+  ],
+  "binderClassNotes": [
+   "binder"
+  ],
+  "binderConcern": [
+   "binder"
+  ],
+  "binderConferencePrep": [
+   "binder"
+  ],
+  "binderConferences": [
+   "binder"
+  ],
+  "binderConsentRegister": [
+   "binder"
+  ],
+  "binderDevices": [
+   "binder"
+  ],
+  "binderEnrollment": [
+   "binder"
+  ],
+  "binderEvidence": [
+   "binder"
+  ],
+  "binderFlags": [
+   "binder"
+  ],
+  "binderGuardians": [
+   "binder"
+  ],
+  "binderGuidanceThread": [
+   "binder"
+  ],
+  "binderHome": [
+   "binder"
+  ],
+  "binderHomeContext": [
+   "binder"
+  ],
+  "binderInvitePreview": [
+   "binder"
+  ],
+  "binderLearner": [
+   "binder"
+  ],
+  "binderLearners": [
+   "binder"
+  ],
+  "binderLesson": [
+   "binder"
+  ],
+  "binderMeetings": [
+   "binder"
+  ],
+  "binderMlcatClients": [
+   "binder"
+  ],
+  "binderMlcatEligibility": [
+   "binder"
+  ],
+  "binderMlcatResults": [
+   "binder"
+  ],
+  "binderMlcatSchedule": [
+   "binder"
+  ],
+  "binderMlcatToReview": [
+   "binder"
+  ],
+  "binderMyConcerns": [
+   "binder"
+  ],
+  "binderMyDataRequests": [
+   "binder"
+  ],
+  "binderObservations": [
+   "binder"
+  ],
+  "binderPacing": [
+   "binder"
+  ],
+  "binderPlans": [
+   "binder"
+  ],
+  "binderPrefs": [
+   "binder"
+  ],
+  "binderPrivacyRequests": [
+   "binder"
+  ],
+  "binderProblemReports": [
+   "binder"
+  ],
+  "binderProfile": [
+   "binder"
+  ],
+  "binderRecord": [
+   "binder"
+  ],
+  "binderReferrals": [
+   "binder"
+  ],
+  "binderReport": [
+   "binder"
+  ],
+  "binderReports": [
+   "binder"
+  ],
+  "binderRetention": [
+   "binder"
+  ],
+  "binderRules": [
+   "binder"
+  ],
+  "binderSearch": [
+   "binder"
+  ],
+  "binderShowcase": [
+   "binder"
+  ],
+  "binderStaff": [
+   "binder"
+  ],
+  "binderStaffInvitePreview": [
+   "binder"
+  ],
+  "binderStaffRoles": [
+   "binder"
+  ],
+  "binderStandards": [
+   "binder"
+  ],
+  "binderTerms": [
+   "binder"
+  ],
+  "binderTermSummary": [
+   "binder"
+  ],
+  "binderVoice": [
+   "binder"
+  ],
+  "binderWeekGoals": [
+   "binder"
+  ],
+  "binderWellbeing": [
+   "binder"
+  ],
+  "branches": [
+   "admin"
+  ],
+  "branchOrders": [
+   "ops"
+  ],
+  "browseAiSkills": [
+   "mcp"
+  ],
+  "budget": [
+   "finance"
+  ],
+  "budgets": [
+   "finance"
+  ],
+  "budgetVsActual": [
+   "finance"
+  ],
+  "canAddTeam": [
+   "admin"
+  ],
+  "captchaProviders": [
+   "admin"
+  ],
+  "carriers": [
+   "sales"
+  ],
+  "cashTransfers": [
+   "finance"
+  ],
+  "checkNewPassword": [
+   "admin"
+  ],
+  "checks": [
+   "finance"
+  ],
+  "closingChecklist": [
+   "finance"
+  ],
+  "companyApps": [
+   "admin"
+  ],
+  "companySecurityPolicy": [
+   "admin"
+  ],
+  "controlledDiscrepancies": [
+   "ops"
+  ],
+  "controlledRegister": [
+   "ops"
+  ],
+  "controlledSubstances": [
+   "ops"
+  ],
+  "costCenters": [
+   "finance"
+  ],
+  "creditNotes": [
+   "finance"
+  ],
+  "crmActivities": [
+   "sales"
+  ],
+  "crmOwners": [
+   "sales"
+  ],
+  "currencyRevaluation": [
+   "finance"
+  ],
+  "customerInvoices": [
+   "finance"
+  ],
+  "customerServiceSettings": [
+   "admin"
+  ],
+  "cycleCounts": [
+   "ops"
+  ],
+  "dbAiAccess": [
+   "mcp"
+  ],
+  "dbAiPreview": [
+   "mcp"
+  ],
+  "dbConnections": [
+   "mcp"
+  ],
+  "dbServerDetails": [
+   "mcp"
+  ],
+  "dbTableColumns": [
+   "mcp"
+  ],
+  "dbTableKey": [
+   "mcp"
+  ],
+  "debitNotes": [
+   "finance"
+  ],
+  "deliveryRuns": [
+   "sales"
+  ],
+  "depreciationEntries": [
+   "finance"
+  ],
+  "drivers": [
+   "sales"
+  ],
+  "eapCases": [
+   "hr"
+  ],
+  "eapReport": [
+   "hr"
+  ],
+  "ecomListings": [
+   "sales"
+  ],
+  "ecomOrders": [
+   "sales"
+  ],
+  "ecomStorefront": [
+   "sales"
+  ],
+  "emailAccounts": [
+   "admin"
+  ],
+  "emailInbox": [
+   "admin"
+  ],
+  "emailMessage": [
+   "admin"
+  ],
+  "employeeCredentials": [
+   "hr"
+  ],
+  "erpCustomers": [
+   "ops"
+  ],
+  "erpKpis": [
+   "finance"
+  ],
+  "erpProduct": [
+   "ops"
+  ],
+  "erpProductCategories": [
+   "ops"
+  ],
+  "erpProducts": [
+   "ops"
+  ],
+  "erpSuppliers": [
+   "ops"
+  ],
+  "erpUnitsOfMeasure": [
+   "ops"
+  ],
+  "erpWarehouses": [
+   "ops"
+  ],
+  "eventStreams": [
+   "mcp"
+  ],
+  "exchangeRates": [
+   "finance"
+  ],
+  "expenseClaim": [
+   "finance"
+  ],
+  "expenseClaims": [
+   "finance"
+  ],
+  "familyCalendar": [
+   "binder"
+  ],
+  "familyForm": [
+   "binder"
+  ],
+  "familyForms": [
+   "binder"
+  ],
+  "familyHome": [
+   "binder"
+  ],
+  "familyPrivacy": [
+   "binder"
+  ],
+  "familyReport": [
+   "binder"
+  ],
+  "familyReports": [
+   "binder"
+  ],
+  "familySlots": [
+   "binder"
+  ],
+  "familyWeek": [
+   "binder"
+  ],
+  "finalPay": [
+   "hr"
+  ],
+  "fiscalPeriods": [
+   "finance"
+  ],
+  "fiscalYears": [
+   "finance"
+  ],
+  "fixedAssets": [
+   "finance"
+  ],
+  "foodCost": [
+   "pos"
+  ],
+  "forecast": [
+   "finance"
+  ],
+  "globalSearch": [
+   "admin"
+  ],
+  "groupDomains": [
+   "admin"
+  ],
+  "hrAttendance": [
+   "hr"
+  ],
+  "hrCountryPresets": [
+   "hr"
+  ],
+  "hrDashboard": [
+   "hr"
+  ],
+  "hrEmployee": [
+   "hr"
+  ],
+  "hrEmployees": [
+   "hr"
+  ],
+  "hrPayrollSettings": [
+   "hr"
+  ],
+  "hrReport": [
+   "hr"
+  ],
+  "hrRows": [
+   "hr"
+  ],
+  "hrSchedules": [
+   "hr"
+  ],
+  "hrTimezone": [
+   "hr"
+  ],
+  "incomeStatement": [
+   "finance"
+  ],
+  "industryModules": [
+   "admin"
+  ],
+  "inventoryLedger": [
+   "ops"
+  ],
+  "inventorySerials": [
+   "ops"
+  ],
+  "stockRequests": [
+   "ops"
+  ],
+  "inventoryTurnover": [
+   "ops"
+  ],
+  "inventoryValuation": [
+   "ops"
+  ],
+  "jobPostings": [
+   "hr"
+  ],
+  "journalEntries": [
+   "finance"
+  ],
+  "journalRequests": [
+   "finance"
+  ],
+  "kitchenStations": [
+   "pos"
+  ],
+  "kitchenTickets": [
+   "pos"
+  ],
+  "languageOptions": [
+   "admin"
+  ],
+  "leads": [
+   "sales"
+  ],
+  "leaveBalances": [
+   "hr"
+  ],
+  "leaveRequests": [
+   "hr"
+  ],
+  "linkedinRecruitingStatus": [
+   "hr"
+  ],
+  "me": [
+   "admin"
+  ],
+  "memberInviteRoles": [
+   "admin"
+  ],
+  "memberInviteTeams": [
+   "admin"
+  ],
+  "menuEngineering": [
+   "finance"
+  ],
+  "mrpShortages": [
+   "ops"
+  ],
+  "myAccountSecurity": [
+   "admin"
+  ],
+  "myApps": [
+   "admin"
+  ],
+  "myAttendance": [
+   "hr"
+  ],
+  "myBilling": [
+   "mcp"
+  ],
+  "myEapCases": [
+   "hr"
+  ],
+  "myEmployee": [
+   "hr"
+  ],
+  "myGroupDomain": [
+   "admin"
+  ],
+  "myLeaveBalance": [
+   "hr"
+  ],
+  "myLeaveRequests": [
+   "hr"
+  ],
+  "myLoginSessions": [
+   "admin"
+  ],
+  "myNavigation": [
+   "admin"
+  ],
+  "myNotifications": [
+   "admin"
+  ],
+  "myNotificationsCount": [
+   "admin"
+  ],
+  "myPayslips": [
+   "hr"
+  ],
+  "myPendingApprovals": [
+   "office"
+  ],
+  "myPhotoUrl": [
+   "admin"
+  ],
+  "myProfileNavigation": [
+   "admin"
+  ],
+  "mySchedules": [
+   "hr"
+  ],
+  "mySubdomainAccess": [
+   "admin"
+  ],
+  "myTeams": [
+   "admin"
+  ],
+  "myTrustedIps": [
+   "admin"
+  ],
+  "needsWorkspaceSetup": [
+   "admin"
+  ],
+  "oauthProviders": [
+   "admin"
+  ],
+  "opportunities": [
+   "sales"
+  ],
+  "orgCanCreateCompany": [
+   "admin"
+  ],
+  "orgCompanies": [
+   "admin"
+  ],
+  "orgDepartments": [
+   "admin"
+  ],
+  "orgLocations": [
+   "admin"
+  ],
+  "orgMembers": [
+   "admin"
+  ],
+  "pageInSubdomain": [
+   "admin"
+  ],
+  "payments": [
+   "finance"
+  ],
+  "paymentTerms": [
+   "finance"
+  ],
+  "payrollAccounts": [
+   "hr"
+  ],
+  "payrollRemittances": [
+   "hr"
+  ],
+  "payrollRun": [
+   "hr"
+  ],
+  "payrollRuns": [
+   "hr"
+  ],
+  "planFeatures": [
+   "mcp"
+  ],
+  "platformSettings": [
+   "admin"
+  ],
+  "posAds": [
+   "pos"
+  ],
+  "posCardCharge": [
+   "pos"
+  ],
+  "posCardTerminals": [
+   "pos"
+  ],
+  "posCatalog": [
+   "pos"
+  ],
+  "posCountries": [
+   "pos"
+  ],
+  "posDeliveries": [
+   "pos"
+  ],
+  "posDeliveryZones": [
+   "pos"
+  ],
+  "posDevices": [
+   "pos"
+  ],
+  "posDriverLocations": [
+   "pos"
+  ],
+  "posDrivers": [
+   "pos"
+  ],
+  "posEsales": [
+   "pos"
+  ],
+  "posFindMembers": [
+   "pos"
+  ],
+  "posFiscalRecords": [
+   "pos"
+  ],
+  "posFiscalSettings": [
+   "pos"
+  ],
+  "posFloor": [
+   "pos"
+  ],
+  "posGiftCard": [
+   "pos"
+  ],
+  "posGuestMessages": [
+   "pos"
+  ],
+  "posGuestMessageSettings": [
+   "pos"
+  ],
+  "posLedgerWaiting": [
+   "pos"
+  ],
+  "posLossAlerts": [
+   "pos"
+  ],
+  "posMember": [
+   "pos"
+  ],
+  "posModifierGroups": [
+   "pos"
+  ],
+  "posOpenTickets": [
+   "pos"
+  ],
+  "posOrder": [
+   "pos"
+  ],
+  "posOrderChannels": [
+   "pos"
+  ],
+  "posOrders": [
+   "pos"
+  ],
+  "posPrinters": [
+   "pos"
+  ],
+  "posQuote": [
+   "pos"
+  ],
+  "posQuoteTicket": [
+   "pos"
+  ],
+  "posReceipt": [
+   "pos"
+  ],
+  "posReservations": [
+   "pos"
+  ],
+  "posSession": [
+   "pos"
+  ],
+  "posSessions": [
+   "pos"
+  ],
+  "posSettings": [
+   "pos"
+  ],
+  "posShiftReport": [
+   "pos"
+  ],
+  "posShopAddress": [
+   "pos"
+  ],
+  "posStatutoryBook": [
+   "pos"
+  ],
+  "posTables": [
+   "pos"
+  ],
+  "posTerminalConnectors": [
+   "pos"
+  ],
+  "posTipsForCutoff": [
+   "hr"
+  ],
+  "posToday": [
+   "pos"
+  ],
+  "posVerifyFiscalJournal": [
+   "pos"
+  ],
+  "prepList": [
+   "pos"
+  ],
+  "productionOrders": [
+   "ops"
+  ],
+  "profileAccessPermissions": [
+   "admin"
+  ],
+  "profilePermissionRoles": [
+   "admin"
+  ],
+  "profilePermissions": [
+   "admin"
+  ],
+  "profileRoles": [
+   "admin"
+  ],
+  "profileRoutes": [
+   "admin"
+  ],
+  "profitCenters": [
+   "finance"
+  ],
+  "purchaseOrders": [
+   "ops"
+  ],
+  "purchaseRequisitions": [
+   "ops"
+  ],
+  "qcHolds": [
+   "ops"
+  ],
+  "qcInspections": [
+   "ops"
+  ],
+  "recallTrace": [
+   "ops"
+  ],
+  "recognitionEntries": [
+   "finance"
+  ],
+  "recurringBillings": [
+   "finance"
+  ],
+  "revenueSchedules": [
+   "finance"
+  ],
+  "rmaReturns": [
+   "sales"
+  ],
+  "roleBranches": [
+   "admin"
+  ],
+  "salesOrders": [
+   "sales"
+  ],
+  "salesQuotationsErp": [
+   "sales"
+  ],
+  "searchAiSkills": [
+   "mcp"
+  ],
+  "securityAccessPermissions": [
+   "admin"
+  ],
+  "securityGroups": [
+   "admin"
+  ],
+  "securityPermissionGroups": [
+   "admin"
+  ],
+  "securityPermissionRoles": [
+   "admin"
+  ],
+  "securityPermissions": [
+   "admin"
+  ],
+  "securityRoles": [
+   "admin"
+  ],
+  "securityRoutes": [
+   "admin"
+  ],
+  "selectableGroups": [
+   "admin"
+  ],
+  "serviceChargePreview": [
+   "hr"
+  ],
+  "settlements": [
+   "finance"
+  ],
+  "setupStatus": [
+   "admin"
+  ],
+  "shipments": [
+   "sales"
+  ],
+  "siteApps": [
+   "mcp"
+  ],
+  "siteHost": [
+   "mcp"
+  ],
+  "siteIncidents": [
+   "mcp"
+  ],
+  "siteInfra": [
+   "mcp"
+  ],
+  "siteIssues": [
+   "mcp"
+  ],
+  "siteMetrics": [
+   "mcp"
+  ],
+  "siteRoutes": [
+   "mcp"
+  ],
+  "staffingForecast": [
+   "pos"
+  ],
+  "stockAdjustments": [
+   "ops"
+  ],
+  "stockAging": [
+   "ops"
+  ],
+  "stockLevels": [
+   "ops"
+  ],
+  "stockWastes": [
+   "ops"
+  ],
+  "suggestedOrders": [
+   "ops"
+  ],
+  "supplierInvoices": [
+   "finance"
+  ],
+  "supplierPrices": [
+   "ops"
+  ],
+  "taxCategories": [
+   "finance"
+  ],
+  "taxCertificate": [
+   "hr"
+  ],
+  "taxFilings": [
+   "finance"
+  ],
+  "taxProfiles": [
+   "finance"
+  ],
+  "taxReport": [
+   "finance"
+  ],
+  "thirteenthMonth": [
+   "hr"
+  ],
+  "trialBalance": [
+   "finance"
+  ],
+  "twoFaOptions": [
+   "admin"
+  ],
+  "user": [
+   "admin"
+  ],
+  "userInfoLocation": [
+   "admin"
+  ],
+  "userPayments": [
+   "admin"
+  ],
+  "users": [
+   "admin"
+  ],
+  "usersCount": [
+   "admin"
+  ],
+  "vehicles": [
+   "sales"
+  ],
+  "visionCameras": [
+   "pos"
+  ],
+  "visionHubConfig": [
+   "pos"
+  ],
+  "visionHubs": [
+   "pos"
+  ],
+  "visionInsights": [
+   "pos"
+  ],
+  "visionSettings": [
+   "pos"
+  ],
+  "webhookCalls": [
+   "mcp"
+  ],
+  "webhooks": [
+   "mcp"
+  ],
+  "workCenters": [
+   "ops"
+  ],
+  "workflowDefinitions": [
+   "office"
+  ],
+  "workflowInstance": [
+   "office"
+  ],
+  "workflowInstances": [
+   "office"
+  ],
+  "sites": [
+   "admin"
+  ],
+  "siteFormOptions": [
+   "admin"
+  ],
+  "siteInfo": [
+   "admin"
+  ],
+  "myJoinStatus": [
+   "admin"
+  ],
+  "joinRequests": [
+   "admin"
+  ],
+  "binderJoinRequests": [
+   "binder"
+  ]
+ },
+ "Mutation": {
+  "acceptBinderInvite": [
+   "binder"
+  ],
+  "acceptBinderStaffInvite": [
+   "binder"
+  ],
+  "acceptMemberInvite": [
+   "admin"
+  ],
+  "acknowledgeBinderFlag": [
+   "binder"
+  ],
+  "actOnApproval": [
+   "office"
+  ],
+  "addBankTransaction": [
+   "finance"
+  ],
+  "addBinderCoachingNote": [
+   "binder"
+  ],
+  "addBinderRecordAction": [
+   "binder"
+  ],
+  "addBudgetLine": [
+   "finance"
+  ],
+  "addChecklistItem": [
+   "finance"
+  ],
+  "addExpenseLine": [
+   "finance"
+  ],
+  "addToBinderConcern": [
+   "binder"
+  ],
+  "addTrustedIp": [
+   "admin"
+  ],
+  "aiPlaygroundChat": [
+   "mcp"
+  ],
+  "aiPlaygroundConfirm": [
+   "mcp"
+  ],
+  "aiPlaygroundTranscribe": [
+   "mcp"
+  ],
+  "answerFamilyForm": [
+   "binder"
+  ],
+  "applyHrCountryPreset": [
+   "hr"
+  ],
+  "approveBinderEvidence": [
+   "binder"
+  ],
+  "approveBinderMeeting": [
+   "binder"
+  ],
+  "approvePayrollRun": [
+   "hr"
+  ],
+  "archiveBinderLearner": [
+   "binder"
+  ],
+  "archiveEmployee": [
+   "hr"
+  ],
+  "archiveNotification": [
+   "admin"
+  ],
+  "askBinderGuidance": [
+   "binder"
+  ],
+  "askErp": [
+   "mcp",
+   "finance",
+   "ops",
+   "sales",
+   "hr",
+   "pos"
+  ],
+  "assignBinderClass": [
+   "binder"
+  ],
+  "assignBinderHomeroom": [
+   "binder"
+  ],
+  "assignBinderProfile": [
+   "binder"
+  ],
+  "assignBranchToCompany": [
+   "admin"
+  ],
+  "assignBranchToRole": [
+   "admin"
+  ],
+  "assignCrmOwner": [
+   "sales"
+  ],
+  "assignPermissionToRole": [
+   "admin"
+  ],
+  "assignProfilePermissionToRole": [
+   "admin"
+  ],
+  "assignShipment": [
+   "sales"
+  ],
+  "assignUserCompanyRole": [
+   "admin"
+  ],
+  "authorizeBinderShare": [
+   "binder"
+  ],
+  "bookFamilyConference": [
+   "binder"
+  ],
+  "cancelBranchOrder": [
+   "ops"
+  ],
+  "cancelFamilyConference": [
+   "binder"
+  ],
+  "cancelHrSchedule": [
+   "hr"
+  ],
+  "cancelMyRequest": [
+   "hr"
+  ],
+  "cancelProductionOrder": [
+   "ops"
+  ],
+  "changePassword": [
+   "admin"
+  ],
+  "clearAiComboMemory": [
+   "mcp"
+  ],
+  "closeEapCase": [
+   "hr"
+  ],
+  "closePeriods": [
+   "finance"
+  ],
+  "closePosSession": [
+   "pos"
+  ],
+  "closeYear": [
+   "finance"
+  ],
+  "completeAiProviderLogin": [
+   "mcp"
+  ],
+  "completeCrmActivity": [
+   "sales"
+  ],
+  "completeProductionOrder": [
+   "ops"
+  ],
+  "completeReconciliation": [
+   "finance"
+  ],
+  "computePayrollRun": [
+   "hr"
+  ],
+  "confirmSalesOrder": [
+   "sales"
+  ],
+  "confirmTotp": [
+   "admin"
+  ],
+  "convertLead": [
+   "sales"
+  ],
+  "convertQuotationToOrder": [
+   "sales"
+  ],
+  "convertRequisitionToPo": [
+   "ops"
+  ],
+  "cosignBinderProfile": [
+   "binder"
+  ],
+  "createAccount": [
+   "finance"
+  ],
+  "createAiApiKey": [
+   "mcp"
+  ],
+  "createAiProviderConnection": [
+   "mcp"
+  ],
+  "createAiRedeemCode": [
+   "mcp"
+  ],
+  "createApiCollection": [
+   "mcp"
+  ],
+  "createApiRequest": [
+   "mcp"
+  ],
+  "createAuthHandoff": [
+   "admin"
+  ],
+  "createBankAccount": [
+   "finance"
+  ],
+  "createBinderMlcatClient": [
+   "binder"
+  ],
+  "createBinderRecord": [
+   "binder"
+  ],
+  "createBinderScreeningGroup": [
+   "binder"
+  ],
+  "createBom": [
+   "ops"
+  ],
+  "createBranch": [
+   "admin"
+  ],
+  "createBranchOrder": [
+   "ops"
+  ],
+  "createBudget": [
+   "finance"
+  ],
+  "createCarrier": [
+   "sales"
+  ],
+  "createCashTransfer": [
+   "finance"
+  ],
+  "createCheck": [
+   "finance"
+  ],
+  "createCompany": [
+   "admin"
+  ],
+  "createCompanyWorkspace": [
+   "admin"
+  ],
+  "createCostCenter": [
+   "finance"
+  ],
+  "createCreditNote": [
+   "finance"
+  ],
+  "createCrmActivity": [
+   "sales"
+  ],
+  "createCustomerInvoice": [
+   "finance"
+  ],
+  "createDbConnection": [
+   "mcp"
+  ],
+  "createDbExport": [
+   "mcp"
+  ],
+  "createDebitNote": [
+   "finance"
+  ],
+  "createDeliveryRun": [
+   "sales"
+  ],
+  "createDepartment": [
+   "admin"
+  ],
+  "createDriver": [
+   "sales"
+  ],
+  "createEcomListing": [
+   "sales"
+  ],
+  "createEcomOrder": [
+   "sales"
+  ],
+  "createEmployee": [
+   "hr"
+  ],
+  "createErpCustomer": [
+   "ops"
+  ],
+  "createErpProduct": [
+   "ops"
+  ],
+  "createEventStream": [
+   "mcp"
+  ],
+  "createExpenseClaim": [
+   "finance"
+  ],
+  "createFiscalPeriod": [
+   "finance"
+  ],
+  "createFiscalYear": [
+   "finance"
+  ],
+  "createFixedAsset": [
+   "finance"
+  ],
+  "createJobApplication": [
+   "hr"
+  ],
+  "createJobPosting": [
+   "hr"
+  ],
+  "createJournalEntry": [
+   "finance"
+  ],
+  "createLead": [
+   "sales"
+  ],
+  "createLeaveRequest": [
+   "hr"
+  ],
+  "createLocation": [
+   "admin"
+  ],
+  "createManualPunch": [
+   "hr"
+  ],
+  "createPayment": [
+   "admin"
+  ],
+  "createPaymentTerm": [
+   "finance"
+  ],
+  "createPayrollRun": [
+   "hr"
+  ],
+  "createProductCategory": [
+   "ops"
+  ],
+  "createProductionOrder": [
+   "ops"
+  ],
+  "createProfilePermission": [
+   "admin"
+  ],
+  "createProfileRole": [
+   "admin"
+  ],
+  "createProfileRoute": [
+   "admin"
+  ],
+  "createProfitCenter": [
+   "finance"
+  ],
+  "createPurchaseOrder": [
+   "ops"
+  ],
+  "createPurchaseRequisition": [
+   "ops"
+  ],
+  "createReconciliation": [
+   "finance"
+  ],
+  "createRecurringBilling": [
+   "finance"
+  ],
+  "createRevenueSchedule": [
+   "finance"
+  ],
+  "createRma": [
+   "sales"
+  ],
+  "createSalesOrder": [
+   "sales"
+  ],
+  "createSalesQuotation": [
+   "sales"
+  ],
+  "createSecurityGroup": [
+   "admin"
+  ],
+  "createSecurityPermission": [
+   "admin"
+  ],
+  "createSecurityPermissionGroup": [
+   "admin"
+  ],
+  "createSecurityRole": [
+   "admin"
+  ],
+  "createSecurityRoute": [
+   "admin"
+  ],
+  "createShipment": [
+   "sales"
+  ],
+  "createStockAdjustment": [
+   "ops"
+  ],
+  "createStockTransfer": [
+   "ops"
+  ],
+  "createSuggestedOrders": [
+   "ops"
+  ],
+  "createSupplier": [
+   "ops"
+  ],
+  "createSupplierInvoice": [
+   "finance"
+  ],
+  "createTaxCategory": [
+   "finance"
+  ],
+  "createTaxFiling": [
+   "finance"
+  ],
+  "createTaxProfile": [
+   "finance"
+  ],
+  "createTaxRule": [
+   "finance"
+  ],
+  "createUnitOfMeasure": [
+   "ops"
+  ],
+  "createUser": [
+   "admin"
+  ],
+  "createVehicle": [
+   "sales"
+  ],
+  "createVisionHub": [
+   "pos"
+  ],
+  "createWarehouse": [
+   "ops"
+  ],
+  "createWarehouseBin": [
+   "ops"
+  ],
+  "createWarehouseRack": [
+   "ops"
+  ],
+  "createWarehouseShelf": [
+   "ops"
+  ],
+  "createWarehouseZone": [
+   "ops"
+  ],
+  "createWebhook": [
+   "mcp"
+  ],
+  "createWorkCenter": [
+   "ops"
+  ],
+  "createWorkflowDefinition": [
+   "office"
+  ],
+  "decideBinderCeModule": [
+   "binder"
+  ],
+  "decideExpenseClaim": [
+   "finance"
+  ],
+  "decideHrSchedule": [
+   "hr"
+  ],
+  "decideLeaveRequest": [
+   "hr"
+  ],
+  "deleteAiApiKey": [
+   "mcp"
+  ],
+  "deleteAiCombo": [
+   "mcp"
+  ],
+  "deleteAiProviderConnection": [
+   "mcp"
+  ],
+  "deleteAiRedeemCode": [
+   "mcp"
+  ],
+  "deleteAiSkill": [
+   "mcp"
+  ],
+  "deleteAiUsagePlan": [
+   "mcp"
+  ],
+  "deleteApiCollection": [
+   "mcp"
+  ],
+  "deleteApiRequest": [
+   "mcp"
+  ],
+  "deleteBankAccount": [
+   "finance"
+  ],
+  "deleteBinderEvidence": [
+   "binder"
+  ],
+  "deleteBinderLesson": [
+   "binder"
+  ],
+  "deleteBinderObservation": [
+   "binder"
+  ],
+  "deleteBinderPlanCheck": [
+   "binder"
+  ],
+  "deleteBinderStandard": [
+   "binder"
+  ],
+  "deleteBinderUnit": [
+   "binder"
+  ],
+  "deleteBinderWorkCycle": [
+   "binder"
+  ],
+  "deleteBranch": [
+   "admin"
+  ],
+  "deleteBudgetLine": [
+   "finance"
+  ],
+  "deleteChecklistItem": [
+   "finance"
+  ],
+  "deleteCostCenter": [
+   "finance"
+  ],
+  "deleteDbConnection": [
+   "mcp"
+  ],
+  "deleteDbRows": [
+   "mcp"
+  ],
+  "deleteEcomListing": [
+   "sales"
+  ],
+  "deleteEmailAccount": [
+   "admin"
+  ],
+  "deleteErpCustomer": [
+   "ops"
+  ],
+  "deleteErpProduct": [
+   "ops"
+  ],
+  "deleteEventStream": [
+   "mcp"
+  ],
+  "deleteExpenseLine": [
+   "finance"
+  ],
+  "deleteHrRow": [
+   "hr"
+  ],
+  "deletePayment": [
+   "admin"
+  ],
+  "deletePaymentTerm": [
+   "finance"
+  ],
+  "deletePayrollRun": [
+   "hr"
+  ],
+  "deletePosCardTerminal": [
+   "pos"
+  ],
+  "deletePosPrinter": [
+   "pos"
+  ],
+  "deleteProfilePermission": [
+   "admin"
+  ],
+  "deleteProfileRole": [
+   "admin"
+  ],
+  "deleteProfileRoute": [
+   "admin"
+  ],
+  "deleteProfitCenter": [
+   "finance"
+  ],
+  "deleteRecurringBilling": [
+   "finance"
+  ],
+  "deleteSecurityGroup": [
+   "admin"
+  ],
+  "deleteSecurityPermission": [
+   "admin"
+  ],
+  "deleteSecurityPermissionGroup": [
+   "admin"
+  ],
+  "deleteSecurityRole": [
+   "admin"
+  ],
+  "deleteSecurityRoute": [
+   "admin"
+  ],
+  "deleteSettlement": [
+   "finance"
+  ],
+  "deleteSupplier": [
+   "ops"
+  ],
+  "deleteSupplierPrice": [
+   "ops"
+  ],
+  "deleteUser": [
+   "admin"
+  ],
+  "deleteVisionZone": [
+   "pos"
+  ],
+  "deleteWebhook": [
+   "mcp"
+  ],
+  "disableTotp": [
+   "admin"
+  ],
+  "disconnectLinkedIn": [
+   "hr"
+  ],
+  "dispatchBranchOrder": [
+   "ops"
+  ],
+  "dispatchDeliveryRun": [
+   "sales"
+  ],
+  "disposeAsset": [
+   "finance"
+  ],
+  "draftBinderCapture": [
+   "binder"
+  ],
+  "draftBinderClassNote": [
+   "binder"
+  ],
+  "draftBinderReports": [
+   "binder"
+  ],
+  "endBinderHomeroom": [
+   "binder"
+  ],
+  "endBinderKidModes": [
+   "binder"
+  ],
+  "enrollCredential": [
+   "hr"
+  ],
+  "enterCycleCount": [
+   "ops"
+  ],
+  "familyCalendarLink": [
+   "binder"
+  ],
+  "familyFormPdfLink": [
+   "binder"
+  ],
+  "fileMyEapCase": [
+   "hr"
+  ],
+  "fileMyLeave": [
+   "hr"
+  ],
+  "fileMyScheduleRequest": [
+   "hr"
+  ],
+  "finalizeBinderReport": [
+   "binder"
+  ],
+  "finishAuthenticatorMove": [
+   "admin"
+  ],
+  "forgetAiFacts": [
+   "mcp"
+  ],
+  "generateBackupCodes": [
+   "admin"
+  ],
+  "generateHrCutoffs": [
+   "hr"
+  ],
+  "generateTotpSecret": [
+   "admin"
+  ],
+  "grantBinderStaffRole": [
+   "binder"
+  ],
+  "handleBinderTalk": [
+   "binder"
+  ],
+  "hireApplication": [
+   "hr"
+  ],
+  "importSettlement": [
+   "finance"
+  ],
+  "importTimelogs": [
+   "hr"
+  ],
+  "inspectQc": [
+   "ops"
+  ],
+  "installAiSkill": [
+   "mcp"
+  ],
+  "inviteBinderGuardian": [
+   "binder"
+  ],
+  "inviteBinderStaff": [
+   "binder"
+  ],
+  "inviteCompanyMember": [
+   "admin"
+  ],
+  "leaveBinderSchool": [
+   "binder"
+  ],
+  "linkedinConnectUrl": [
+   "hr"
+  ],
+  "lockBinderTerm": [
+   "binder"
+  ],
+  "logBinderConcern": [
+   "binder"
+  ],
+  "logBinderObservation": [
+   "binder"
+  ],
+  "logBinderWorkCycle": [
+   "binder"
+  ],
+  "logEapSession": [
+   "hr"
+  ],
+  "login": [
+   "admin"
+  ],
+  "loginWithProvider": [
+   "admin"
+  ],
+  "logout": [
+   "admin"
+  ],
+  "markAllNotificationsRead": [
+   "admin"
+  ],
+  "markNotificationRead": [
+   "admin"
+  ],
+  "markPayrollRunPaid": [
+   "hr"
+  ],
+  "messageFamilyRequest": [
+   "binder"
+  ],
+  "messageMyDataRequest": [
+   "binder"
+  ],
+  "openBinderConferenceSlots": [
+   "binder"
+  ],
+  "openBinderReferral": [
+   "binder"
+  ],
+  "openCycleCount": [
+   "ops"
+  ],
+  "openPosSession": [
+   "pos"
+  ],
+  "pauseBinderGuardian": [
+   "binder"
+  ],
+  "payPayrollRemittance": [
+   "hr"
+  ],
+  "planBinderCheckins": [
+   "binder"
+  ],
+  "pollAiProviderLogin": [
+   "mcp"
+  ],
+  "posAddTicketItems": [
+   "pos"
+  ],
+  "posApproveDiscount": [
+   "pos"
+  ],
+  "posCancelCardCharge": [
+   "pos"
+  ],
+  "posCheckout": [
+   "pos"
+  ],
+  "posCreateTable": [
+   "pos"
+  ],
+  "posDeviceHeartbeat": [
+   "pos"
+  ],
+  "posDriverLocation": [
+   "pos"
+  ],
+  "posFireTicket": [
+   "pos"
+  ],
+  "posIssueGiftCard": [
+   "pos"
+  ],
+  "posMergeTickets": [
+   "pos"
+  ],
+  "posOpenDrawer": [
+   "pos"
+  ],
+  "posOpenTicket": [
+   "pos"
+  ],
+  "posPostLedgerNow": [
+   "pos"
+  ],
+  "posPrintReceipt": [
+   "pos"
+  ],
+  "posRecordCashMovement": [
+   "pos"
+  ],
+  "posRegisterDevice": [
+   "pos"
+  ],
+  "posRemoveProductPhoto": [
+   "pos"
+  ],
+  "posRetireDevice": [
+   "pos"
+  ],
+  "posRetryFiscal": [
+   "pos"
+  ],
+  "posSaveModifierGroup": [
+   "pos"
+  ],
+  "posSaveReservation": [
+   "pos"
+  ],
+  "posSeatReservation": [
+   "pos"
+  ],
+  "posSendTestText": [
+   "pos"
+  ],
+  "posSendTipsToPayroll": [
+   "hr"
+  ],
+  "posSetDelivery": [
+   "pos"
+  ],
+  "posSetDeliveryStatus": [
+   "pos"
+  ],
+  "posSetFiscal": [
+   "pos"
+  ],
+  "posSetKitchenStatus": [
+   "pos"
+  ],
+  "posSetModifierGroupProducts": [
+   "pos"
+  ],
+  "posSetProductModifierGroups": [
+   "pos"
+  ],
+  "posSetProductPhoto": [
+   "pos"
+  ],
+  "posSetReservationStatus": [
+   "pos"
+  ],
+  "posSetSettings": [
+   "pos"
+  ],
+  "posSettleTicket": [
+   "pos"
+  ],
+  "posSignUpMember": [
+   "pos"
+  ],
+  "posSplitTicket": [
+   "pos"
+  ],
+  "posStartCardCharge": [
+   "pos"
+  ],
+  "posTableOrderLink": [
+   "pos"
+  ],
+  "postCreditNote": [
+   "finance"
+  ],
+  "postCycleCount": [
+   "ops"
+  ],
+  "postDebitNote": [
+   "finance"
+  ],
+  "posTestFiscal": [
+   "pos"
+  ],
+  "posTextTableReady": [
+   "pos"
+  ],
+  "postSettlement": [
+   "finance"
+  ],
+  "posUpdateTable": [
+   "pos"
+  ],
+  "posUpdateTicket": [
+   "pos"
+  ],
+  "posVoidTicket": [
+   "pos"
+  ],
+  "posVoidTicketLine": [
+   "pos"
+  ],
+  "publishBinderRules": [
+   "binder"
+  ],
+  "publishEvent": [
+   "mcp"
+  ],
+  "pushEcomOrderToSales": [
+   "sales"
+  ],
+  "receiveBranchOrder": [
+   "ops"
+  ],
+  "receiveGoods": [
+   "ops"
+  ],
+  "recordBinderPaperConsent": [
+   "binder"
+  ],
+  "recordBinderPlanCheck": [
+   "binder"
+  ],
+  "recordPayment": [
+   "finance"
+  ],
+  "recordProofOfDelivery": [
+   "sales"
+  ],
+  "recordPunch": [
+   "hr"
+  ],
+  "recordWaste": [
+   "ops"
+  ],
+  "redeemAuthHandoff": [
+   "admin"
+  ],
+  "redeemPlanCode": [
+   "mcp"
+  ],
+  "refundPosOrder": [
+   "pos"
+  ],
+  "register": [
+   "admin"
+  ],
+  "registerAttendanceDevice": [
+   "hr"
+  ],
+  "registerBinderDevice": [
+   "binder"
+  ],
+  "reimburseExpenseClaim": [
+   "finance"
+  ],
+  "remindBinderConferenceFamilies": [
+   "binder"
+  ],
+  "remindBinderTermTeachers": [
+   "binder"
+  ],
+  "removeBranchFromRole": [
+   "admin"
+  ],
+  "removeCompanyMember": [
+   "admin"
+  ],
+  "removeFamilyMoment": [
+   "binder"
+  ],
+  "removePermissionFromRole": [
+   "admin"
+  ],
+  "removeProfilePermissionFromRole": [
+   "admin"
+  ],
+  "removeProfilePhoto": [
+   "admin"
+  ],
+  "removeTrustedIp": [
+   "admin"
+  ],
+  "renameApiCollection": [
+   "mcp"
+  ],
+  "reopenBinderTerm": [
+   "binder"
+  ],
+  "replyEmail": [
+   "admin"
+  ],
+  "replyToFamilyStory": [
+   "binder"
+  ],
+  "reportBinderProblem": [
+   "binder"
+  ],
+  "requestBinderTermLock": [
+   "binder"
+  ],
+  "requestFamilyData": [
+   "binder"
+  ],
+  "requestMyData": [
+   "binder"
+  ],
+  "requestPasswordReset": [
+   "admin"
+  ],
+  "resetPassword": [
+   "admin"
+  ],
+  "resolveSiteIncident": [
+   "mcp"
+  ],
+  "retireVisionHub": [
+   "pos"
+  ],
+  "reverseJournalEntry": [
+   "finance"
+  ],
+  "retryJournalRequest": [
+   "finance"
+  ],
+  "retryStockRequest": [
+   "ops"
+  ],
+  "reviewBinderBreakGlass": [
+   "binder"
+  ],
+  "reviewBinderMlcatResult": [
+   "binder"
+  ],
+  "reviewBinderStaffRole": [
+   "binder"
+  ],
+  "revokeAttendanceDevice": [
+   "hr"
+  ],
+  "revokeBinderMlcatClient": [
+   "binder"
+  ],
+  "revokeBinderStaffRole": [
+   "binder"
+  ],
+  "revokeCredential": [
+   "hr"
+  ],
+  "revokeLoginSession": [
+   "admin"
+  ],
+  "revokeOtherLoginSessions": [
+   "admin"
+  ],
+  "rotateDeviceKey": [
+   "hr"
+  ],
+  "rotateEventStream": [
+   "mcp"
+  ],
+  "rotateWebhookToken": [
+   "mcp"
+  ],
+  "runAiWorkerJob": [
+   "finance",
+   "ops",
+   "sales",
+   "hr",
+   "pos"
+  ],
+  "runDbQuery": [
+   "mcp"
+  ],
+  "runDepreciation": [
+   "finance"
+  ],
+  "runRecurringBilling": [
+   "finance"
+  ],
+  "runRevenueRecognition": [
+   "finance"
+  ],
+  "saveAiCombo": [
+   "mcp"
+  ],
+  "saveAiFactSettings": [
+   "mcp"
+  ],
+  "saveAiUsagePlan": [
+   "mcp"
+  ],
+  "saveAiWorker": [
+   "finance",
+   "ops",
+   "sales",
+   "hr",
+   "pos"
+  ],
+  "saveBinderCeModule": [
+   "binder"
+  ],
+  "saveBinderCeProgress": [
+   "binder"
+  ],
+  "saveBinderClass": [
+   "binder"
+  ],
+  "saveBinderClassNoteEntries": [
+   "binder"
+  ],
+  "saveBinderConferenceNotes": [
+   "binder"
+  ],
+  "saveBinderGuardian": [
+   "binder"
+  ],
+  "saveBinderHomeContext": [
+   "binder"
+  ],
+  "saveBinderLearner": [
+   "binder"
+  ],
+  "saveBinderLesson": [
+   "binder"
+  ],
+  "saveBinderMeeting": [
+   "binder"
+  ],
+  "saveBinderPlan": [
+   "binder"
+  ],
+  "saveBinderPlanGoal": [
+   "binder"
+  ],
+  "saveBinderPrefs": [
+   "binder"
+  ],
+  "saveBinderReport": [
+   "binder"
+  ],
+  "saveBinderRetention": [
+   "binder"
+  ],
+  "saveBinderShowcasePick": [
+   "binder"
+  ],
+  "saveBinderStandard": [
+   "binder"
+  ],
+  "saveBinderTerm": [
+   "binder"
+  ],
+  "saveBinderUnit": [
+   "binder"
+  ],
+  "saveEmailAccount": [
+   "admin"
+  ],
+  "saveHrPayrollSettings": [
+   "hr"
+  ],
+  "saveHrRow": [
+   "hr"
+  ],
+  "saveHrSchedules": [
+   "hr"
+  ],
+  "saveKitchenStation": [
+   "pos"
+  ],
+  "savePosCardTerminal": [
+   "pos"
+  ],
+  "savePosDeliveryZone": [
+   "pos"
+  ],
+  "savePosGuestMessageSettings": [
+   "pos"
+  ],
+  "savePosOrderChannel": [
+   "pos"
+  ],
+  "savePosPrinter": [
+   "pos"
+  ],
+  "saveVisionCamera": [
+   "pos"
+  ],
+  "saveVisionZone": [
+   "pos"
+  ],
+  "sendApiRequest": [
+   "mcp"
+  ],
+  "sendBinderConsents": [
+   "binder"
+  ],
+  "sendBinderStrategies": [
+   "binder"
+  ],
+  "sendFinalPay": [
+   "hr"
+  ],
+  "sendNotification": [
+   "admin"
+  ],
+  "sendPurchaseOrderToSupplier": [
+   "ops"
+  ],
+  "sendTestEmail": [
+   "admin"
+  ],
+  "sendThirteenthMonth": [
+   "hr"
+  ],
+  "sendTwoFaEmailCode": [
+   "admin"
+  ],
+  "setAccountMapping": [
+   "finance"
+  ],
+  "setAiApiKeyApp": [
+   "mcp"
+  ],
+  "setAiApiKeyPlan": [
+   "mcp"
+  ],
+  "setAiChatCombo": [
+   "mcp"
+  ],
+  "setAiComboActive": [
+   "mcp"
+  ],
+  "setAiComboFacts": [
+   "mcp"
+  ],
+  "setAiComboMemory": [
+   "mcp"
+  ],
+  "setAiProviderConnectionActive": [
+   "mcp"
+  ],
+  "setAiProviderModelsEnabled": [
+   "mcp"
+  ],
+  "setApiCollectionMcp": [
+   "mcp"
+  ],
+  "setApplicationStage": [
+   "hr"
+  ],
+  "setBinderAi": [
+   "binder"
+  ],
+  "setBinderCareTeam": [
+   "binder"
+  ],
+  "setBinderClassLearners": [
+   "binder"
+  ],
+  "setBinderClassStaff": [
+   "binder"
+  ],
+  "setBinderGoal": [
+   "binder"
+  ],
+  "setBinderProblemStatus": [
+   "binder"
+  ],
+  "setBinderReferralStage": [
+   "binder"
+  ],
+  "setBinderRoleTwoFaRule": [
+   "binder"
+  ],
+  "setBinderScreeningGroupStatus": [
+   "binder"
+  ],
+  "setBudgetStatus": [
+   "finance"
+  ],
+  "setCheckStatus": [
+   "finance"
+  ],
+  "setCompanyApps": [
+   "admin"
+  ],
+  "setCompanySecurityPolicy": [
+   "admin"
+  ],
+  "setDbAiTable": [
+   "mcp"
+  ],
+  "setDbAiTables": [
+   "mcp"
+  ],
+  "setDbAiTableWrite": [
+   "mcp"
+  ],
+  "setDefaultEmailAccount": [
+   "admin"
+  ],
+  "setDefaultRolePermission": [
+   "admin"
+  ],
+  "setDefaultSignupRole": [
+   "admin"
+  ],
+  "setEcomListingPublished": [
+   "sales"
+  ],
+  "setEcomOrderStatus": [
+   "sales"
+  ],
+  "setExchangeRate": [
+   "finance"
+  ],
+  "setFiscalPeriodStatus": [
+   "finance"
+  ],
+  "setFiscalYearStatus": [
+   "finance"
+  ],
+  "setIndustryModules": [
+   "admin"
+  ],
+  "setJobPostingStatus": [
+   "hr"
+  ],
+  "setPayrollAccount": [
+   "hr"
+  ],
+  "setPermissionInviteRoles": [
+   "admin"
+  ],
+  "setPosAds": [
+   "pos"
+  ],
+  "setRecurringBillingStatus": [
+   "finance"
+  ],
+  "setShipmentStatus": [
+   "sales"
+  ],
+  "setTaxFilingStatus": [
+   "finance"
+  ],
+  "setTransactionReconciled": [
+   "finance"
+  ],
+  "setTwoFa": [
+   "admin"
+  ],
+  "setVisionSettings": [
+   "pos"
+  ],
+  "setWorkflowDefinitionActive": [
+   "office"
+  ],
+  "shareApiRequestAuth": [
+   "mcp"
+  ],
+  "shareBinderEvidence": [
+   "binder"
+  ],
+  "shareBinderReport": [
+   "binder"
+  ],
+  "shareJobPostingToLinkedIn": [
+   "hr"
+  ],
+  "signFamilyPrivacyNotice": [
+   "binder"
+  ],
+  "startAiComboRun": [
+   "mcp"
+  ],
+  "startAiProviderLogin": [
+   "mcp"
+  ],
+  "startAuthenticatorMove": [
+   "admin"
+  ],
+  "startBinderBreakGlass": [
+   "binder"
+  ],
+  "startBinderCeUpload": [
+   "binder"
+  ],
+  "startBinderEvidenceUpload": [
+   "binder"
+  ],
+  "startBinderKidMode": [
+   "binder"
+  ],
+  "startBranchOrderPicking": [
+   "ops"
+  ],
+  "startFamilyMomentUpload": [
+   "binder"
+  ],
+  "startPlanCheckout": [
+   "mcp"
+  ],
+  "startProfilePhotoUpload": [
+   "admin"
+  ],
+  "stepUp": [
+   "admin"
+  ],
+  "stopAiComboRun": [
+   "mcp"
+  ],
+  "submitBinderCeModule": [
+   "binder"
+  ],
+  "submitBudget": [
+   "finance"
+  ],
+  "submitExpenseClaim": [
+   "finance"
+  ],
+  "submitForApproval": [
+   "office"
+  ],
+  "submitPurchaseOrder": [
+   "ops"
+  ],
+  "submitPurchaseRequisition": [
+   "ops"
+  ],
+  "submitStockAdjustment": [
+   "ops"
+  ],
+  "summarizeBinderMeeting": [
+   "binder"
+  ],
+  "switchBinderRole": [
+   "binder"
+  ],
+  "switchMyApp": [
+   "admin"
+  ],
+  "testAiProviderConnection": [
+   "mcp"
+  ],
+  "testAiProviderModel": [
+   "mcp"
+  ],
+  "testDbConnection": [
+   "mcp"
+  ],
+  "testPosPrinter": [
+   "pos"
+  ],
+  "toggleBinderRecordAction": [
+   "binder"
+  ],
+  "toggleChecklistItem": [
+   "finance"
+  ],
+  "unarchiveNotification": [
+   "admin"
+  ],
+  "updateApiRequest": [
+   "mcp"
+  ],
+  "updateAttendanceDevice": [
+   "hr"
+  ],
+  "updateAuthPolicy": [
+   "admin"
+  ],
+  "updateBinderEvidence": [
+   "binder"
+  ],
+  "updateBinderFlag": [
+   "binder"
+  ],
+  "updateBinderPrivacyRequest": [
+   "binder"
+  ],
+  "updateBinderRecord": [
+   "binder"
+  ],
+  "updateBranch": [
+   "admin"
+  ],
+  "updateCompany": [
+   "admin"
+  ],
+  "updateCostCenter": [
+   "finance"
+  ],
+  "updateCustomerServiceSettings": [
+   "admin"
+  ],
+  "updateDbConnection": [
+   "mcp"
+  ],
+  "updateDbRow": [
+   "mcp"
+  ],
+  "updateEcomListing": [
+   "sales"
+  ],
+  "updateEmployee": [
+   "hr"
+  ],
+  "updateErpCustomer": [
+   "ops"
+  ],
+  "updateErpProduct": [
+   "ops"
+  ],
+  "updateEventStream": [
+   "mcp"
+  ],
+  "updateLeadStatus": [
+   "sales"
+  ],
+  "updateLocation": [
+   "admin"
+  ],
+  "updateOpportunityStage": [
+   "sales"
+  ],
+  "updatePayment": [
+   "admin"
+  ],
+  "updatePaymentTerm": [
+   "finance"
+  ],
+  "updatePlatformSettings": [
+   "admin"
+  ],
+  "updateProfile": [
+   "admin"
+  ],
+  "updateProfilePermission": [
+   "admin"
+  ],
+  "updateProfileRole": [
+   "admin"
+  ],
+  "updateProfileRoute": [
+   "admin"
+  ],
+  "updateProfitCenter": [
+   "finance"
+  ],
+  "updateSecurityGroup": [
+   "admin"
+  ],
+  "updateSecurityPermission": [
+   "admin"
+  ],
+  "updateSecurityPermissionGroup": [
+   "admin"
+  ],
+  "updateSecurityRole": [
+   "admin"
+  ],
+  "updateSecurityRoute": [
+   "admin"
+  ],
+  "updateSupplier": [
+   "ops"
+  ],
+  "updateUser": [
+   "admin"
+  ],
+  "updateWebhook": [
+   "mcp"
+  ],
+  "upsertAccessPermission": [
+   "admin"
+  ],
+  "upsertCaptchaProvider": [
+   "admin"
+  ],
+  "upsertEcomStorefront": [
+   "sales"
+  ],
+  "upsertOAuthProvider": [
+   "admin"
+  ],
+  "upsertProfileAccessPermission": [
+   "admin"
+  ],
+  "upsertSupplierPrice": [
+   "ops"
+  ],
+  "upsertUserInfoLocation": [
+   "admin"
+  ],
+  "verifyTwoFaChallenge": [
+   "admin"
+  ],
+  "visionIngest": [
+   "pos"
+  ],
+  "wipeBinderDevice": [
+   "binder"
+  ],
+  "withdrawBinderConsent": [
+   "binder"
+  ],
+  "withdrawFamilyConsent": [
+   "binder"
+  ],
+  "saveSite": [
+   "admin"
+  ],
+  "setSiteActive": [
+   "admin"
+  ],
+  "requestToJoin": [
+   "admin"
+  ],
+  "approveJoinRequest": [
+   "admin"
+  ],
+  "rejectJoinRequest": [
+   "admin"
+  ],
+  "approveBinderJoinRequest": [
+   "binder"
+  ],
+  "rejectBinderJoinRequest": [
+   "binder"
+  ]
+ },
+ "Subscription": {
+  "notificationReceived": [
+   "admin"
+  ],
+  "userCreated": [
+   "admin"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { BinderLearnerDetail } from '../../../components/binder/LearnerDetail';
+const { id } = Astro.params;
+---
+<BaseLayout title="Learner">
+  <BinderLearnerDetail learnerId={id!} client:only="react" />
+</BaseLayout>

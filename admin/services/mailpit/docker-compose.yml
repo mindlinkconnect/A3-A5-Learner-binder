@@ -1,0 +1,10 @@
+# Local mail catcher for development: the backend sends to it over SMTP and nothing leaves this machine.
+# Start with: docker compose -f mailpit/docker-compose.yml up -d
+# Then on /settings/email › SMTP: host 127.0.0.1 (host.docker.internal from a container), port 1025, TLS off, no login. Read mail at http://localhost:8025
+services:
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025" # SMTP
+      - "127.0.0.1:8025:8025" # web inbox

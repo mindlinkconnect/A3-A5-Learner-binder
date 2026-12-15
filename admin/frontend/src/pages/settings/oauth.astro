@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { OAuthSettings } from '../../components/settings/OAuthSettings';
+---
+<BaseLayout title="OAuth Settings">
+  <div class="flex-1 min-h-0 overflow-auto p-6">
+    <OAuthSettings client:load />
+  </div>
+</BaseLayout>

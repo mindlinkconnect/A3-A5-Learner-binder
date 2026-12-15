@@ -1,0 +1,9 @@
+﻿---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { CustomerServiceSettingsPanel } from '@/components/settings/CustomerServiceSettingsPanel';
+---
+<BaseLayout title="Customer Support Settings" description="Configure which roles can view and transfer customer support chats.">
+  <div class="flex flex-col h-full bg-background overflow-hidden p-5">
+    <CustomerServiceSettingsPanel client:only="react" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { EmailProviders } from '../../components/settings/EmailProviders';
+---
+<BaseLayout title="Email">
+  <EmailProviders client:load />
+</BaseLayout>

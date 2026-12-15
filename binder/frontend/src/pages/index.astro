@@ -1,0 +1,7 @@
+﻿---
+import BaseLayout from "@tracker/ui/layouts/BaseLayout.astro";
+import { GlobalDashboard } from "@tracker/ui/components/dashboard/GlobalDashboard.tsx";
+---
+<BaseLayout title="Home">
+  <GlobalDashboard client:load subdomain={Astro.locals.subdomain} />
+</BaseLayout>

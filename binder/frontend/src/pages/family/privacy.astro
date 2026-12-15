@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { FamilyPrivacy } from '../../components/binder/Family';
+---
+<BaseLayout title="Privacy & data">
+  <FamilyPrivacy client:only="react" />
+</BaseLayout>

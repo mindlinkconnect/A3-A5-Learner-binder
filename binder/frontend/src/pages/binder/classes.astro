@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { BinderClasses } from '../../components/binder/Classes';
+---
+<BaseLayout title="Classes">
+  <BinderClasses client:only="react" />
+</BaseLayout>

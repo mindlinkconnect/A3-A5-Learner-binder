@@ -1,0 +1,44 @@
+﻿---
+---
+<html>
+  <head><meta charset="utf-8" /><meta name="referrer" content="no-referrer" /><title>Loading...</title></head>
+  <body>
+    <script>
+      import { useAuthStore } from '@tracker/ui/store/useAuthStore.ts';
+      import { safeRedirectPath } from '@tracker/ui/lib/auth-handoff.ts';
+      import { apiUrl } from '@tracker/ui/lib/shop-network.ts';
+      async function hydrate() {
+        const params = new URLSearchParams(window.location.search);
+        const code   = params.get('code');
+        const to     = safeRedirectPath(params.get('to'));
+        // Drop the code from the address bar and history straight away.
+        window.history.replaceState(null, '', window.location.pathname);
+        if (!code) { window.location.replace('/login'); return; }
+        try {
+          const res = await fetch(apiUrl() + '/graphql', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              query: `mutation($code: String!) { redeemAuthHandoff(code: $code) { token user { id email firstName lastName username role_id permission_id profile_role_id profile_permission_id two_fa_enabled two_fa_method totp_verified } } }`,
+              variables: { code },
+            }),
+          });
+          const data = await res.json();
+          const payload = data?.data?.redeemAuthHandoff;
+          if (!payload?.token) throw new Error(data?.errors?.[0]?.message ?? 'Sign-in hand-off failed');
+          await fetch('/api/set-auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: payload.token }),
+          });
+          useAuthStore.getState().setAuth(payload.user, payload.token);
+          window.location.replace(to);
+        } catch (e) {
+          console.error('[auth-hydrate] failed:', e);
+          window.location.replace('/login');
+        }
+      }
+      hydrate();
+    </script>
+  </body>
+</html>

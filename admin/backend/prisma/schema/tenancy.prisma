@@ -1,0 +1,204 @@
+/**
+ * ================= ORGANIZATION =================
+ * Company → Branch (platform.prisma) / Department
+ * UserCompanyRole (auth.prisma) = membership of a login in a company.
+ */
+
+/// company = team workspace, data split per branch; individual = one user, no branches or invites.
+enum CompanyKind {
+  company
+  individual
+}
+
+model Company {
+  id                String      @id @default(uuid())
+  kind              CompanyKind @default(company)
+  name              String      @db.VarChar(200)
+  legal_name        String?     @db.VarChar(255)
+  tax_id            String?     @db.VarChar(50) // TIN / VAT registration no.
+  base_currency     String      @default("USD") @db.VarChar(3)
+  timezone          String      @default("UTC") @db.VarChar(64)
+  fiscal_year_start Int         @default(1) // month 1-12
+  /// What ERP code once kept on its tenant: industries (industry flags), costing_method, POS options, …
+  settings          Json?
+  is_active         Boolean     @default(true)
+  created_at        DateTime    @default(now())
+  updated_at        DateTime    @updatedAt
+  deleted_at        DateTime?
+
+  // The Admin Company Owner who created this company (diagram: User → Create → Company).
+  // Other users belong to a company via UserCompanyRole.
+  created_by_id String?
+  created_by    User?   @relation("CompanyCreator", fields: [created_by_id], references: [id], onDelete: SetNull)
+
+  /// Bought on /mcp/plan; null = the default plan (AiUsagePlan.is_default). Limits the workspace's API keys (src/modules/proxy/billing.ts).
+  usage_plan_id          String?
+  /// Limit windows count from here (null = created_at): buying a plan starts fresh windows
+  plan_started_at        DateTime?
+  /// The Stripe subscription paying for usage_plan; its cancellation moves the workspace back to the default plan
+  stripe_subscription_id String?      @db.VarChar(100)
+
+  branches                   Branch[]
+  departments                Department[]
+  locations                  Location[]
+  security_roles             SecurityRole[]
+  security_permissions       SecurityPermission[]
+  security_permission_groups SecurityPermissionGroup[]
+  access_permissions         SecurityAccessPermission[]
+  user_roles                 UserCompanyRole[]
+  sites                      Site[]
+  join_requests              JoinRequest[]
+
+  @@index([created_by_id])
+  @@map("companies")
+}
+
+/// A team (organizational unit). Nests freely (W3C ORG "OrganizationalUnit"): Division → Department → Section → Unit
+/// are levels of this tree, not separate tables. Where the team works is a Location, kept apart as every major ERP does.
+model Department {
+  id         String       @id @default(uuid())
+  company_id String
+  company    Company      @relation(fields: [company_id], references: [id], onDelete: Cascade)
+  parent_id  String?
+  parent     Department?  @relation("DepartmentTree", fields: [parent_id], references: [id], onDelete: SetNull)
+  children   Department[] @relation("DepartmentTree")
+  name       String       @db.VarChar(150)
+  code       String?      @db.VarChar(50)
+  is_active  Boolean      @default(true)
+  created_at DateTime     @default(now())
+  updated_at DateTime     @updatedAt
+  deleted_at DateTime?
+
+  @@unique([company_id, code])
+  @@map("departments")
+}
+
+/// What a Location is. Areas (region, area, district, zone) group the places under them; the rest are places.
+enum LocationType {
+  region
+  area
+  district
+  zone
+  headquarters
+  branch
+  store
+  outlet
+  office
+  warehouse
+  facility
+  site
+  campus
+  building
+  floor
+}
+
+/// A place the company works at, or an area grouping places. One tree per company (NetSuite "sublocation of",
+/// Odoo stock.location parent): Region → District → Store, Campus → Building → Floor, Warehouse → Zone.
+model Location {
+  id              String          @id @default(uuid())
+  company_id      String
+  company         Company         @relation(fields: [company_id], references: [id], onDelete: Cascade)
+  parent_id       String?
+  parent          Location?       @relation("LocationTree", fields: [parent_id], references: [id], onDelete: SetNull)
+  children        Location[]      @relation("LocationTree")
+  type            LocationType
+  name            String          @db.VarChar(150)
+  code            String?         @db.VarChar(50)
+  address         String?         @db.VarChar(255)
+  city            String?         @db.VarChar(100)
+  /// ISO 3166-1 alpha-2, e.g. "PH"
+  country_code    String?         @db.Char(2)
+  is_active       Boolean         @default(true)
+  created_at      DateTime        @default(now())
+  updated_at      DateTime        @updatedAt
+  deleted_at      DateTime?
+
+  @@unique([company_id, code])
+  @@index([parent_id])
+  @@map("locations")
+}
+
+// One-person invite to JOIN a company, emailed from the Members page and accepted via
+// /invite?code=. The role (and so the app), permission and teams are preset. FK ids are plain scalars.
+model CompanyInvite {
+  id            String    @id @default(uuid())
+  code          String    @unique @db.VarChar(40)
+  company_id    String
+  group_id      String?
+  role_id       String?
+  permission_id String?
+  branch_ids    Json? // Members page invites: the teams the member gets (ids)
+  created_by_id String
+  note          String?   @db.VarChar(150)
+  // Set = a one-person invite emailed from the Members page, accepted only via /invite?code=.
+  email         String?   @db.VarChar(200)
+  max_uses      Int? // null = unlimited
+  use_count     Int       @default(0)
+  expires_at    DateTime?
+  is_active     Boolean   @default(true)
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+
+  @@index([company_id])
+  @@map("company_invites")
+}
+
+// Sites (admin docs/superpowers/specs/2026-12-12-sites-design.md): each school's website links to the shared sign-in
+// page with ?site=<code>; the page offers the site's apps, and new staff ask to join the site's company.
+model Site {
+  id            String    @id @default(uuid())
+  company_id    String
+  company       Company   @relation(fields: [company_id], references: [id], onDelete: Cascade)
+  /// In the sign-in link: lowercase letters, digits and -, 3-40 characters
+  code          String    @unique @db.VarChar(40)
+  name          String    @db.VarChar(150)
+  /// The school's own website, shown in admin only
+  website       String?   @db.VarChar(255)
+  is_active     Boolean   @default(true)
+  created_by_id String?
+  created_by    User?     @relation("SiteCreator", fields: [created_by_id], references: [id], onDelete: SetNull)
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  apps          SiteApp[]
+  join_requests JoinRequest[]
+
+  @@index([company_id])
+  @@map("sites")
+}
+
+/// The apps a site offers on the sign-in page.
+model SiteApp {
+  site_id  String
+  site     Site          @relation(fields: [site_id], references: [id], onDelete: Cascade)
+  group_id String
+  group    SecurityGroup @relation(fields: [group_id], references: [id], onDelete: Cascade)
+
+  @@id([site_id, group_id])
+  @@index([group_id])
+  @@map("site_apps")
+}
+
+/// Someone who signed up (or asked) through a site, waiting for the school's admin. Approving grants the app's role and
+/// the company membership; until then they have neither. At most one pending per user, company and app (checked in code).
+model JoinRequest {
+  id            String        @id @default(uuid())
+  company_id    String
+  company       Company       @relation(fields: [company_id], references: [id], onDelete: Cascade)
+  site_id       String?
+  site          Site?         @relation(fields: [site_id], references: [id], onDelete: SetNull)
+  user_id       String
+  user          User          @relation("JoinRequester", fields: [user_id], references: [id], onDelete: Cascade)
+  /// The app asked for
+  group_id      String
+  group         SecurityGroup @relation(fields: [group_id], references: [id], onDelete: Cascade)
+  /// pending | approved | rejected
+  status        String        @default("pending") @db.VarChar(10)
+  decided_by_id String?
+  decided_by    User?         @relation("JoinDecider", fields: [decided_by_id], references: [id], onDelete: SetNull)
+  decided_at    DateTime?
+  created_at    DateTime      @default(now())
+
+  @@index([company_id, status])
+  @@index([user_id])
+  @@map("join_requests")
+}

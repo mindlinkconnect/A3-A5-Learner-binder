@@ -1,0 +1,17 @@
+---
+import '@tracker/ui/styles/global.css';
+import { KidMode } from '@/components/binder/KidMode';
+---
+<!-- Binder Kid mode on a class tablet: no staff sign-in here; the Kid mode token kept on this device is the credential -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Kid mode</title>
+  </head>
+  <body class="antialiased font-sans min-h-screen bg-background text-foreground">
+    <KidMode client:load />
+  </body>
+</html>

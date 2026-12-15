@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { AuthPolicySettings } from '../../components/settings/AuthPolicySettings';
+---
+<BaseLayout title="Login &amp; Session Policy">
+  <div class="flex-1 min-h-0 overflow-auto p-6">
+    <AuthPolicySettings client:load />
+  </div>
+</BaseLayout>

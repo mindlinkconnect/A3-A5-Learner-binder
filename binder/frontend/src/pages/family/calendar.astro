@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { FamilyCalendar } from '../../components/binder/Family';
+---
+<BaseLayout title="Calendar">
+  <FamilyCalendar client:only="react" />
+</BaseLayout>

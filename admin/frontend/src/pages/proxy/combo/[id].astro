@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { ComboBuilder } from '../../../components/proxy/ComboBuilder';
+
+const { id } = Astro.params;
+---
+<BaseLayout title="Combo">
+  <ComboBuilder comboId={id!} client:only="react" />
+</BaseLayout>

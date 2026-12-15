@@ -1,0 +1,581 @@
+/**
+ * ================= AUTH / SECURITY =================
+ * Existing models moved verbatim from schema.prisma (no SQL change).
+ */
+
+enum OtpPurpose {
+  signup
+  password_reset
+  email_change
+}
+
+enum OAuthProviderType {
+  google
+  github
+  facebook
+  apple
+}
+
+enum CaptchaProviderType {
+  cloudflare_turnstile
+  hcaptcha
+  altcha
+  google_recaptcha
+}
+
+model EmailOtpCode {
+  id          String     @id @default(uuid())
+  email       String
+  otp_code    String     @db.VarChar(10)
+  purpose     OtpPurpose @default(signup)
+  is_used     Boolean    @default(false)
+  expires_at  DateTime
+  created_at  DateTime?  @default(now())
+  verified_at DateTime?
+
+  @@map("email_otp_codes")
+}
+
+model SecurityAccessPermission {
+  id            String              @id @default(uuid())
+  permission_id String?
+  permission    SecurityPermission? @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  route_id String?
+  route    SecurityRoute? @relation(fields: [route_id], references: [id], onDelete: Cascade)
+
+  // Per-company RBAC: the matrix row belongs to one company. Routes stay global,
+  // but each company decides what its permission tiers can do on each route.
+  company_id String?
+  company    Company? @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  can_create  Boolean @default(false)
+  can_read    Boolean @default(true)
+  can_update  Boolean @default(false)
+  can_delete  Boolean @default(false)
+  can_archive Boolean @default(false)
+  is_paid     Boolean @default(false)
+
+  @@unique([company_id, permission_id, route_id])
+  @@index([company_id])
+  @@map("security_access_permissions")
+}
+
+model SecurityGroup {
+  id                String  @id @default(uuid())
+  domain            String? @unique @db.VarChar(100)
+  name              String  @db.VarChar(100)
+  is_active         Boolean @default(true)
+  /// Users whose role is in this group see the Apps switcher in the toolbar.
+  show_app_switcher Boolean @default(false)
+  /// Offered as an application to pick on the login and signup pages.
+  is_selectable     Boolean @default(false)
+  icon              String? @db.VarChar(50)
+
+  roles         SecurityRole[]
+  routes        SecurityRoute[]
+  profileRoles  ProfileRole[]
+  profileRoutes ProfileRoute[]
+  parked_users  UserGroupRole[]
+  site_apps     SiteApp[]
+  join_requests JoinRequest[]
+
+  @@map("security_groups")
+}
+
+model SecurityPermission {
+  id             String   @id @default(uuid())
+  name           String?  @db.VarChar(200)
+  hierarchy_rank Decimal? @default(0) @db.Decimal(3, 0)
+  is_active      Boolean  @default(true)
+
+  // Per-company RBAC: each company owns its permission tiers. null = global tier
+  // (legacy / platform-wide, e.g. Super Administrator) shared by every company.
+  company_id String?
+  company    Company? @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  /// Every permission belongs to a group; a group with permissions can't be deleted.
+  permission_group_id String
+  permission_group    SecurityPermissionGroup @relation(fields: [permission_group_id], references: [id], onDelete: Restrict)
+
+  roles         SecurityPermissionRole[]
+  users         User[]
+  access        SecurityAccessPermission[]
+  company_roles UserCompanyRole[]
+  parked_users  UserGroupRole[]
+
+  @@index([company_id])
+  @@map("security_permissions")
+}
+
+model SecurityPermissionRole {
+  id            String              @id @default(uuid())
+  permission_id String?
+  permission    SecurityPermission? @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  role_id String?
+  role    SecurityRole? @relation("RolePermissions", fields: [role_id], references: [id], onDelete: Cascade)
+
+  /// The tier a new user gets with this role. At most one per role; only a linked
+  /// (checked) permission can be it, so unchecking it clears the default too.
+  is_default Boolean @default(false)
+
+  /// Role ids users with this role + permission may give people they invite from the
+  /// Members page (Owner + Administrator -> Member, POS Cashier, ...); empty/null = can't invite.
+  /// Each is from the role's own app or a selectable one. Ids of deleted roles are ignored.
+  invite_role_ids Json?
+
+  @@unique([permission_id, role_id])
+  @@map("security_permission_roles")
+}
+
+model SecurityRole {
+  id       String         @id @default(uuid())
+  group_id String?
+  group    SecurityGroup? @relation(fields: [group_id], references: [id], onDelete: SetNull)
+
+  name       String? @db.VarChar(100)
+  is_active  Boolean @default(true)
+  /// Assigned to self-service signups that don't create a company. At most one.
+  is_default Boolean @default(false)
+
+  // Per-company RBAC: each company owns its roles. null = global role (legacy /
+  // platform-wide, e.g. the Admin owner role) shared by every company.
+  company_id String?
+  company    Company? @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  /// The role can only hold this group's permissions; null = any permission.
+  permission_group_id String?
+  permission_group    SecurityPermissionGroup? @relation(fields: [permission_group_id], references: [id], onDelete: SetNull)
+
+  permissions                  SecurityPermissionRole[]    @relation("RolePermissions")
+  users                        User[]
+  branches                     RoleBranch[]
+  company_roles                UserCompanyRole[]
+  parked_users                 UserGroupRole[]
+
+  @@index([company_id])
+  @@map("security_roles")
+}
+
+/// A named set of permissions, e.g. "Admin" (Super Administrator … Read Only)
+/// and "User" (Administrator, Contributor, Guest). Per company like permissions.
+model SecurityPermissionGroup {
+  id   String @id @default(uuid())
+  name String @db.VarChar(100)
+
+  company_id String?
+  company    Company? @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  permissions SecurityPermission[]
+  roles       SecurityRole[]
+
+  @@index([company_id])
+  @@map("security_permission_groups")
+}
+
+/**
+ * Per-company role assignment (ERP company-scoped RBAC).
+ * A user can hold a different role/permission in each company. The active
+ * company on the request (x-company-id) selects which row applies; the effective
+ * role_id/permission_id are injected into the request user in buildGraphQLContext.
+ * Falls back to User.role_id/permission_id when a company has no row.
+ */
+/// A user signed up for several apps (groups) holds one at a time: User.role_id/permission_id is the app
+/// they're signed into, and their role in each other app waits here until they sign into it.
+model UserGroupRole {
+  user_id String
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  group_id String
+  group    SecurityGroup @relation(fields: [group_id], references: [id], onDelete: Cascade)
+
+  role_id String
+  role    SecurityRole @relation(fields: [role_id], references: [id], onDelete: Cascade)
+
+  permission_id String?
+  permission    SecurityPermission? @relation(fields: [permission_id], references: [id], onDelete: SetNull)
+
+  created_at DateTime @default(now())
+
+  @@id([user_id, group_id])
+  @@index([group_id])
+  @@index([role_id])
+  @@index([permission_id])
+  @@map("user_group_roles")
+}
+
+model UserCompanyRole {
+  id      String @id @default(uuid())
+  user_id String
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  company_id String
+  company    Company @relation(fields: [company_id], references: [id], onDelete: Cascade)
+
+  role_id String?
+  role    SecurityRole? @relation(fields: [role_id], references: [id], onDelete: SetNull)
+
+  permission_id String?
+  permission    SecurityPermission? @relation(fields: [permission_id], references: [id], onDelete: SetNull)
+
+  /// The member's own teams here, picked on their invite; their role's teams apply too.
+  branches MemberBranch[]
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([user_id, company_id])
+  @@index([company_id])
+  @@index([role_id])
+  @@index([permission_id])
+  @@map("user_company_roles")
+}
+
+/// One of a member's own teams in a company.
+model MemberBranch {
+  id        String          @id @default(uuid())
+  member_id String
+  member    UserCompanyRole @relation(fields: [member_id], references: [id], onDelete: Cascade)
+  branch_id String
+  branch    Branch          @relation(fields: [branch_id], references: [id], onDelete: Cascade)
+
+  @@unique([member_id, branch_id])
+  @@index([branch_id])
+  @@map("member_branches")
+}
+
+model SecurityRoute {
+  id       String         @id @default(uuid())
+  group_id String?
+  group    SecurityGroup? @relation(fields: [group_id], references: [id], onDelete: SetNull)
+
+  parent_id String?
+  parent    SecurityRoute?  @relation("RouteChildren", fields: [parent_id], references: [id], onDelete: SetNull)
+  children  SecurityRoute[] @relation("RouteChildren")
+
+  sort_order Int?
+  icon       String? @db.VarChar(50)
+  route_code String? @db.VarChar(100)
+  route_path String? @db.VarChar(100)
+  name       String? @db.VarChar(100)
+  is_active  Boolean @default(true)
+
+  access SecurityAccessPermission[]
+
+  @@map("security_routes")
+}
+
+model ProfileAccessPermission {
+  id            String             @id @default(uuid())
+  permission_id String?
+  permission    ProfilePermission? @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  route_id String?
+  route    ProfileRoute? @relation(fields: [route_id], references: [id], onDelete: Cascade)
+
+  can_create  Boolean @default(false)
+  can_read    Boolean @default(true)
+  can_update  Boolean @default(false)
+  can_delete  Boolean @default(false)
+  can_archive Boolean @default(false)
+  is_paid     Boolean @default(false)
+
+  @@unique([permission_id, route_id])
+  @@map("profile_access_permissions")
+}
+
+model ProfilePermission {
+  id             String   @id @default(uuid())
+  name           String?  @db.VarChar(200)
+  hierarchy_rank Decimal? @default(0) @db.Decimal(3, 0)
+  is_active      Boolean  @default(true)
+
+  roles  ProfilePermissionRole[]
+  users  User[]
+  access ProfileAccessPermission[]
+
+  @@map("profile_permissions")
+}
+
+model ProfilePermissionRole {
+  id            String             @id @default(uuid())
+  permission_id String?
+  permission    ProfilePermission? @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  role_id String?
+  role    ProfileRole? @relation(fields: [role_id], references: [id], onDelete: Cascade)
+
+  @@unique([permission_id, role_id])
+  @@map("profile_permission_roles")
+}
+
+model ProfileRole {
+  id       String         @id @default(uuid())
+  group_id String?
+  group    SecurityGroup? @relation(fields: [group_id], references: [id], onDelete: SetNull)
+
+  name      String? @db.VarChar(100)
+  is_active Boolean @default(true)
+
+  permissions ProfilePermissionRole[]
+  users       User[]
+
+  @@map("profile_roles")
+}
+
+model ProfileRoute {
+  id       String         @id @default(uuid())
+  group_id String?
+  group    SecurityGroup? @relation(fields: [group_id], references: [id], onDelete: SetNull)
+
+  parent_id String?
+  parent    ProfileRoute?  @relation("ProfileRouteChildren", fields: [parent_id], references: [id], onDelete: SetNull)
+  children  ProfileRoute[] @relation("ProfileRouteChildren")
+
+  sort_order Int?
+  icon       String? @db.VarChar(50)
+  route_code String? @db.VarChar(100)
+  route_path String? @db.VarChar(100)
+  name       String? @db.VarChar(100)
+  is_active  Boolean @default(true)
+
+  access ProfileAccessPermission[]
+
+  @@map("profile_routes")
+}
+
+model SecurityLoginAttempt {
+  id         String    @id @default(uuid())
+  user_id    String?
+  email      String    @db.VarChar(200)
+  ip_address String?   @db.VarChar(100)
+  is_success Boolean   @default(false)
+  created_at DateTime? @default(now())
+
+  @@map("security_login_attempts")
+}
+
+model SecurityLoginLock {
+  id           String    @id @default(uuid())
+  user_id      String?
+  email        String    @db.VarChar(200)
+  locked_until DateTime
+  created_at   DateTime? @default(now())
+
+  @@map("security_login_locks")
+}
+
+/// One row per sign-in. It is also the session: the sign-in token carries its id (`sid`), and a token whose row is
+/// revoked or expired no longer signs in (src/core/auth/session.ts).
+model SecurityLogin {
+  id            String    @id @default(uuid())
+  user_id       String?
+  session_token String?   @db.VarChar(100)
+  ip_address    String?   @db.VarChar(50)
+  user_agent    String?   @db.VarChar(255)
+  created_at    DateTime? @default(now())
+  last_seen_at  DateTime?
+  expires_at    DateTime?
+  revoked_at    DateTime?
+  /// When the person last re-entered their password (and 2FA code) on this session: step-up for sensitive actions
+  stepped_up_at DateTime?
+
+  @@index([user_id, revoked_at])
+  @@map("security_logins")
+}
+
+model SecurityUserPasswordReset {
+  id      String  @id @default(uuid())
+  user_id String?
+  user    User?   @relation(fields: [user_id], references: [id])
+
+  email       String?   @db.VarChar(100)
+  reset_token String?   @db.VarChar(100)
+  created_at  DateTime? @default(now())
+  is_active   Int?      @default(1) @db.SmallInt
+
+  @@map("security_user_password_resets")
+}
+
+model User {
+  id            String  @id @default(uuid())
+  session_token String? @db.VarChar(100)
+  username      String  @db.VarChar(100)
+  email         String  @unique @db.VarChar(200)
+  mobile_number String? @db.VarChar(100)
+  password      String? @db.VarChar(100)
+  first_name    String  @db.VarChar(100)
+  middle_name   String? @db.VarChar(100)
+  last_name     String  @db.VarChar(100)
+
+  suffix_id          String?
+  profile_image_path String? @db.VarChar(200)
+  bio                String? @db.Text
+  location           String? @db.VarChar(200)
+  company            String? @db.VarChar(200)
+  blog               String? @db.VarChar(200)
+  /// UI language (BCP 47, e.g. "fil", "ar"); null = English. Allowed values: src/core/auth/language.ts
+  language           String? @db.VarChar(10)
+  /// The name learners and families see, e.g. "Teacher Ana" (Binder #56); null = first and last name
+  display_name       String? @db.VarChar(60)
+
+  role_id String?
+  role    SecurityRole? @relation(fields: [role_id], references: [id], onDelete: SetNull)
+
+  permission_id String?
+  permission    SecurityPermission? @relation(fields: [permission_id], references: [id], onDelete: SetNull)
+
+  profile_role_id String?
+  profile_role    ProfileRole? @relation(fields: [profile_role_id], references: [id], onDelete: SetNull)
+
+  profile_permission_id String?
+  profile_permission    ProfilePermission? @relation(fields: [profile_permission_id], references: [id], onDelete: SetNull)
+
+  is_active      Int?    @default(1)
+  email_verified Boolean @default(false)
+  /// <company_id>:<the caller's user id>: a support-chat customer made with an API key; never signs in
+  external_key   String? @unique @db.VarChar(200)
+
+  // 2FA fields
+  two_fa_enabled Boolean @default(false)
+  two_fa_method  String? @db.VarChar(20) // "totp" | "email"
+  totp_secret    String? @db.VarChar(100)
+  totp_verified  Boolean @default(false) // true once user confirmed first TOTP code
+
+
+  password_resets   SecurityUserPasswordReset[]
+  oauth_accounts    OAuthAccount[]
+  payments          Payment[]
+  info_location     UserInfoLocation?
+  trusted_ips       UserTrustedIp[]
+  two_fa_challenges TwoFaChallenge[]
+  backup_codes      TwoFaBackupCode[]
+  password_history  SecurityPasswordHistory[]
+  announcements     Announcement[]
+  created_companies Company[]                   @relation("CompanyCreator")
+  sites_created     Site[]                     @relation("SiteCreator")
+  join_requests     JoinRequest[]              @relation("JoinRequester")
+  join_decisions    JoinRequest[]              @relation("JoinDecider")
+  company_roles     UserCompanyRole[]
+  parked_roles      UserGroupRole[]
+
+  @@map("security_users")
+}
+
+model UserTrustedIp {
+  id         String    @id @default(uuid())
+  user_id    String
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  ip_address String    @db.VarChar(50)
+  label      String?   @db.VarChar(100)
+  last_seen  DateTime? @default(now())
+  created_at DateTime? @default(now())
+
+  @@unique([user_id, ip_address])
+  @@map("user_trusted_ips")
+}
+
+model TwoFaChallenge {
+  id         String    @id @default(uuid())
+  user_id    String
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  code       String    @db.VarChar(10)
+  purpose    String    @default("login") @db.VarChar(20)
+  is_used    Boolean   @default(false)
+  expires_at DateTime
+  created_at DateTime? @default(now())
+
+  @@map("two_fa_challenges")
+}
+
+/// One-time recovery codes for when the second factor is lost. Only a SHA-256 of each code is kept.
+model TwoFaBackupCode {
+  id         String    @id @default(uuid())
+  user_id    String
+  user       User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  code_hash  String    @db.VarChar(64)
+  used_at    DateTime?
+  created_at DateTime? @default(now())
+
+  @@index([user_id])
+  @@map("two_fa_backup_codes")
+}
+
+/// The hashes a password change retires, so the last PASSWORD_HISTORY_KEPT passwords can't be reused (S1.5).
+model SecurityPasswordHistory {
+  id            String   @id @default(uuid())
+  user_id       String
+  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  password_hash String   @db.VarChar(100)
+  created_at    DateTime @default(now())
+
+  @@index([user_id])
+  @@map("security_password_history")
+}
+
+model CaptchaProvider {
+  id         String              @id @default(uuid())
+  provider   CaptchaProviderType @unique
+  enabled    Boolean             @default(false)
+  created_at DateTime?           @default(now())
+  updated_at DateTime?           @updatedAt
+
+  @@map("captcha_providers")
+}
+
+model OAuthProvider {
+  id         String            @id @default(uuid())
+  provider   OAuthProviderType @unique
+  enabled    Boolean           @default(false)
+  created_at DateTime?         @default(now())
+  updated_at DateTime?         @updatedAt
+
+  @@map("oauth_providers")
+}
+
+model OAuthAccount {
+  id      String @id @default(uuid())
+  user_id String
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  provider    OAuthProviderType
+  provider_id String            @db.VarChar(200)
+
+  access_token  String? @db.Text
+  refresh_token String? @db.Text
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  @@unique([provider, provider_id])
+  @@map("oauth_accounts")
+}
+
+model SecurityVisit {
+  id          String    @id @default(uuid())
+  ip_address  String?   @db.VarChar(50)
+  visit_token String?   @db.VarChar(100)
+  created_at  DateTime? @default(now())
+
+  @@map("security_visits")
+}
+
+model UserInfoLocation {
+  id      String @id @default(uuid())
+  user_id String @unique
+  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  address     String?  @db.VarChar(255)
+  city        String?  @db.VarChar(100)
+  state       String?  @db.VarChar(100)
+  country     String?  @db.VarChar(100)
+  postal_code String?  @db.VarChar(20)
+  latitude    Decimal? @db.Decimal(10, 7)
+  longitude   Decimal? @db.Decimal(10, 7)
+
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  @@map("security_userinfoslocation")
+}

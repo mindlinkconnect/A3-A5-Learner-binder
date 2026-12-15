@@ -1,0 +1,9 @@
+﻿---
+import BaseLayout from "@tracker/ui/layouts/BaseLayout.astro";
+import { ProfileSettings } from "@tracker/ui/components/profile/ProfileSettings.tsx";
+---
+<BaseLayout title="My Profile">
+  <div class="flex flex-1 flex-col overflow-hidden h-full">
+    <ProfileSettings client:load />
+  </div>
+</BaseLayout>

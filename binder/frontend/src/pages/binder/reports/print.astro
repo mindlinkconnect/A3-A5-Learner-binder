@@ -1,0 +1,15 @@
+---
+import { ReportPrint } from '../../../components/binder/Reports';
+import '@tracker/ui/styles/global.css';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>Report</title>
+  </head>
+  <body class="bg-white">
+    <ReportPrint client:only="react" />
+  </body>
+</html>

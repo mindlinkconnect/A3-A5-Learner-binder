@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+*.log
+# Prisma's client, made by npm run build (prisma generate)
+backend/src/generated/
+# Binder's phone app: Expo's native projects and builds, made by expo prebuild / export
+mobile/android/
+mobile/ios/
+mobile/.expo/

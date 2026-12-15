@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { FamilyHome } from '../../components/binder/Family';
+---
+<BaseLayout title="My children">
+  <FamilyHome client:only="react" />
+</BaseLayout>

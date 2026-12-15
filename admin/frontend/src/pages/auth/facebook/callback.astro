@@ -1,0 +1,82 @@
+﻿---
+import '@tracker/ui/styles/global.css';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Authenticating...</title>
+  </head>
+  <body class="min-h-screen bg-muted flex items-center justify-center">
+    <div id="status" class="text-muted-foreground text-sm">Completing sign in...</div>
+    <script>
+      import { api } from '@tracker/ui/lib/api.ts';
+      import { useAuthStore } from '@tracker/ui/store/useAuthStore.ts';
+      import { authHandoffUrl } from '@tracker/ui/lib/auth-handoff.ts';
+import { appHost } from '@tracker/ui/lib/app-hosts.ts';
+      import { readPickedApps } from '../../../lib/picked-apps';
+      const LOGIN_WITH_PROVIDER = `
+        mutation LoginWithProvider($provider: OAuthProviderType!, $provider_id: String!, $email: String!, $first_name: String!, $last_name: String!, $access_token: String!, $avatar_url: String, $group_ids: [String!], $signup: Boolean, $site_code: String) {
+          loginWithProvider(provider: $provider, provider_id: $provider_id, email: $email, first_name: $first_name, last_name: $last_name, access_token: $access_token, avatar_url: $avatar_url, group_ids: $group_ids, signup: $signup, site_code: $site_code) {
+            token
+            user { id email firstName lastName role_id permission_id }
+          }
+        }
+      `;
+      async function handleCallback() {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const error = params.get('error');
+        if (error || !code) {
+          document.getElementById('status')!.textContent = 'Authentication cancelled. Redirecting...';
+          setTimeout(() => { window.location.href = '/'; }, 1500);
+          return;
+        }
+        try {
+          const res = await api.post('/auth/facebook/token', {
+            code,
+            redirect_uri: `http://localhost:${window.location.port || '4321'}/auth/facebook/callback`,
+          });
+          const { access_token } = res.data;
+          const { data: fbUser } = await api.get(
+            `https://graph.facebook.com/me?fields=id,first_name,last_name,email,picture.type(large)&access_token=${access_token}`
+          );
+          const { token, user } = await api.post('/graphql', {
+            query: LOGIN_WITH_PROVIDER,
+            variables: {
+              provider: 'facebook',
+              provider_id: String(fbUser.id),
+              email: fbUser.email || `${fbUser.id}@facebook.com`,
+              first_name: fbUser.first_name || '',
+              last_name: fbUser.last_name || '',
+              access_token,
+              avatar_url: fbUser.picture?.data?.url || null,
+              ...readPickedApps(),
+            },
+          }).then(r => {
+            if (r.data.errors) throw new Error(r.data.errors[0]?.message);
+            return r.data.data.loginWithProvider;
+          });
+          useAuthStore.getState().setAuth(user, token);
+          const appDomain  = import.meta.env.PUBLIC_APP_DOMAIN || 'workstation.test';
+          const rootOrigin = `${window.location.protocol}//${import.meta.env.PUBLIC_LOGIN_HOST || appDomain}${window.location.port ? `:${window.location.port}` : ''}`;
+          await fetch(`${rootOrigin}/api/set-auth`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
+          if (user.role_id) {
+            const domainRes = await api.post('/graphql', { query: 'query { myGroupDomain }' }, { headers: { Authorization: `Bearer ${token}` } });
+            const domain = domainRes.data?.data?.myGroupDomain ?? null;
+            if (domain) {
+              const { port, protocol } = window.location;
+              const target = await authHandoffUrl(`${protocol}//${appHost(domain, appDomain)}${port ? `:${port}` : ''}`, token);
+              window.location.replace(target);
+              return;
+            }
+          }
+          window.location.replace(`${rootOrigin}/`);
+        } catch (e: any) {
+          document.getElementById('status')!.textContent = 'Authentication failed. Redirecting...';
+          setTimeout(() => { window.location.href = '/'; }, 2000);
+        }
+      }
+      handleCallback();
+    </script>
+  </body>
+</html>

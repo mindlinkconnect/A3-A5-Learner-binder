@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6b5f">
+<title>No connection</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f6;--fg:#1d2b28;--muted:#5d6f6a;--accent:#2f6b5f}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--fg:#e6efec;--muted:#9fb3ad}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:16px;box-sizing:border-box}
+main{max-width:420px;text-align:center}
+img{width:72px;height:72px;border-radius:16px}
+h1{font-size:22px;margin:16px 0 8px}
+p{color:var(--muted);margin:0 0 12px}
+button{margin-top:8px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 24px;font:600 16px system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<img src="/icons/pos-192.png" alt="">
+<h1>No connection to the restaurant's system</h1>
+<p>Check the Wi-Fi or the network cable. This screen tries again by itself.</p>
+<p>A till that was already open keeps the sales it could not send and sends them when the connection is back.</p>
+<button onclick="location.reload()">Try again</button>
+</main>
+<script>setInterval(function(){ if (navigator.onLine) fetch('/favicon.svg',{cache:'no-store'}).then(function(){location.reload()}).catch(function(){}); }, 10000);</script>
+</body>
+</html>

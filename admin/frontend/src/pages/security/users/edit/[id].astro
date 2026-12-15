@@ -1,0 +1,9 @@
+﻿---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { UserEditPage } from '../../../../components/security/users/UserEditPage';
+
+const { id } = Astro.params;
+---
+<BaseLayout title="Edit User">
+  <UserEditPage userId={id!} client:load />
+</BaseLayout>

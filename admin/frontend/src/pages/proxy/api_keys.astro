@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { ApiKeysManagement } from '@tracker/ui/components/proxy/ApiKeysManagement.tsx';
+---
+<BaseLayout title="API Keys">
+  <ApiKeysManagement client:load />
+</BaseLayout>

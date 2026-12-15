@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { ProvidersSettings } from '../../components/settings/ProvidersSettings';
+---
+<BaseLayout title="API &amp; Integrations">
+  <div class="flex-1 min-h-0 overflow-auto p-6">
+    <ProvidersSettings client:load />
+  </div>
+</BaseLayout>

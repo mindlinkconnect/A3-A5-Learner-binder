@@ -1,0 +1,67 @@
+/**
+ * ================= ERP FOUNDATION (Phase 0) =================
+ * Cross-cutting infrastructure tables:
+ * - DomainEvent:    transactional outbox for the event bus
+ * - IntegrationProvider: DB-configured email/sms providers
+ * See ERP_INTEGRATION_GUIDE.md §4, §6, §8.
+ */
+
+model DomainEvent {
+  id           String          @id @default(uuid())
+  /// module.entity.action e.g. "org.company.updated"
+  type         String          @db.VarChar(100)
+  payload      Json
+  actor_id     String?         @db.VarChar(36)
+  created_at   DateTime        @default(now())
+  /// null = not yet relayed to external broker (RabbitMQ, Phase C)
+  published_at DateTime?
+  /// The company it happened in, for handlers in another app's server (core/events/bus.ts)
+  tenant_id    String?         @db.VarChar(36)
+  deliveries   EventDelivery[]
+
+  @@index([published_at])
+  @@index([type])
+  @@index([created_at])
+  @@map("domain_events")
+}
+
+/// An app's server took an event to handle (docs/SERVICES-PLAN.md): one row per app and event, so each app handles it once,
+/// however many copies of its server run.
+model EventDelivery {
+  consumer     String      @db.VarChar(40)
+  event_id     String      @db.VarChar(36)
+  delivered_at DateTime    @default(now())
+  event        DomainEvent @relation(fields: [event_id], references: [id], onDelete: Cascade)
+
+  @@id([consumer, event_id])
+  @@index([event_id])
+  @@map("event_deliveries")
+}
+
+/// When an app's server first handled events from the table: earlier ones were the combined server's to handle.
+model EventConsumer {
+  name  String   @id @db.VarChar(40)
+  since DateTime @default(now())
+
+  @@map("event_consumers")
+}
+
+model IntegrationProvider {
+  id           String   @id @default(uuid())
+  /// email | sms
+  kind         String   @db.VarChar(20)
+  /// resend | smtp | gmail | ses | sendgrid | semaphore | twilio. Not unique: a kind can hold several accounts of one provider.
+  provider     String   @db.VarChar(50)
+  /// The account's name, e.g. "Support inbox"
+  display_name String   @db.VarChar(100)
+  /// Secrets — encrypted at rest by core/providers before persisting
+  credentials  Json?
+  /// Non-secret configuration (sender address, …)
+  config       Json?
+  is_active    Boolean  @default(false)
+  is_default   Boolean  @default(false)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  @@map("integration_providers")
+}

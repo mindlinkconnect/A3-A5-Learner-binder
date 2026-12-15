@@ -1,0 +1,431 @@
+// Other apps' tables, which admin's platform helpers (accounting, tax, inventory) read in those apps' databases.
+// Not admin's schema: only its tests' in-memory client reads these (tests/helpers/memoryPrisma.ts).
+
+model Account {
+  id         String    @id @default(uuid())
+  tenant_id  String    @db.VarChar(36)
+  company_id String    @default("") @db.VarChar(36)
+  code       String    @db.VarChar(20)
+  name       String    @db.VarChar(150)
+  /// asset | liability | equity | income | expense
+  type       String    @db.VarChar(20)
+  parent_id  String?   @db.VarChar(36)
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  journal_lines JournalLine[]
+
+  @@unique([tenant_id, company_id, code])
+  @@index([tenant_id, company_id, type])
+  @@map("accounts")
+}
+
+model AccountMapping {
+  id         String @id @default(uuid())
+  tenant_id  String @db.VarChar(36)
+  company_id String @default("") @db.VarChar(36)
+  key        String @db.VarChar(40)
+  /// company | category | product — the rule's specificity
+  scope_type String @default("company") @db.VarChar(20)
+  /// "" for company scope; otherwise the category_id or product_id
+  scope_id   String @default("") @db.VarChar(36)
+  account_id String @db.VarChar(36)
+
+  @@unique([tenant_id, company_id, key, scope_type, scope_id])
+  @@map("account_mappings")
+}
+
+model FiscalPeriod {
+  id         String    @id @default(uuid())
+  tenant_id  String    @db.VarChar(36)
+  company_id String    @default("") @db.VarChar(36)
+  /// Human label, e.g. "2026-06"
+  code       String    @db.VarChar(20)
+  start_date DateTime
+  end_date   DateTime
+  /// open | closed
+  status     String    @default("open") @db.VarChar(20)
+  closed_at  DateTime?
+  closed_by  String?   @db.VarChar(36)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  @@unique([tenant_id, company_id, code])
+  @@index([tenant_id, company_id, status])
+  @@index([tenant_id, company_id, start_date, end_date])
+  @@map("fiscal_periods")
+}
+
+model TaxProfile {
+  id           String    @id @default(uuid())
+  tenant_id    String    @db.VarChar(36)
+  company_id   String?   @db.VarChar(36)
+  country_code String    @db.VarChar(5)
+  name         String    @db.VarChar(100)
+  is_default   Boolean   @default(false)
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+  deleted_at   DateTime?
+
+  rules TaxRule[]
+
+  @@index([tenant_id])
+  @@map("tax_profiles")
+}
+
+model TaxCategory {
+  id        String @id @default(uuid())
+  tenant_id String @db.VarChar(36)
+  /// STANDARD | EXEMPT | ZERO_RATED | ...
+  code      String @db.VarChar(30)
+  name      String @db.VarChar(100)
+
+  rules TaxRule[]
+
+  @@unique([tenant_id, code])
+  @@map("tax_categories")
+}
+
+model TaxRule {
+  id           String      @id @default(uuid())
+  tenant_id    String      @db.VarChar(36)
+  profile_id   String
+  profile      TaxProfile  @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+  category_id  String
+  category     TaxCategory @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  /// VAT | GST | SALES | WITHHOLDING | EXCISE
+  tax_type     String      @default("VAT") @db.VarChar(20)
+  /// 0.1200 = 12%, 0.0500 = 5% — DATA, never code
+  rate         Decimal     @db.Decimal(7, 4)
+  is_inclusive Boolean     @default(false)
+  valid_from   DateTime    @default(now())
+  valid_to     DateTime?
+  rounding     String      @default("HALF_UP") @db.VarChar(20)
+
+  @@index([tenant_id, profile_id, category_id])
+  @@map("tax_rules")
+}
+
+model InventoryLot {
+  id                String    @id @default(uuid())
+  tenant_id         String    @db.VarChar(36)
+  company_id        String    @default("") @db.VarChar(36)
+  product_id        String    @db.VarChar(36)
+  lot_number        String    @db.VarChar(64)
+  expiry_date       DateTime?
+  /// Set when the near-expiry watcher has notified about this lot (dedupe)
+  expiry_alerted_at DateTime?
+  created_at        DateTime  @default(now())
+
+  @@unique([tenant_id, product_id, lot_number])
+  @@index([tenant_id, company_id, expiry_date])
+  @@map("inventory_lots")
+}
+
+model StockLevel {
+  id           String @id @default(uuid())
+  tenant_id    String @db.VarChar(36)
+  company_id   String @default("") @db.VarChar(36)
+  warehouse_id String @db.VarChar(36)
+  bin_id       String @default("") @db.VarChar(36)
+  product_id   String @db.VarChar(36)
+  variant_id   String @default("") @db.VarChar(36)
+  lot_id       String @default("") @db.VarChar(36)
+  state        String @default("available") @db.VarChar(20)
+
+  qty      Decimal @default(0) @db.Decimal(18, 6)
+  /// Weighted-average unit cost, updated on inbound movements
+  avg_cost Decimal @default(0) @db.Decimal(18, 6)
+
+  updated_at DateTime @updatedAt
+
+  @@unique([tenant_id, warehouse_id, bin_id, product_id, variant_id, lot_id, state])
+  @@index([tenant_id, company_id, product_id])
+  @@map("stock_levels")
+}
+
+model UnitOfMeasure {
+  id         String    @id @default(uuid())
+  tenant_id  String    @db.VarChar(36)
+  code       String    @db.VarChar(20) // PCS | BOX | KG | L | ...
+  name       String    @db.VarChar(100)
+  /// Decimal places permitted for quantities in this UoM
+  precision  Int       @default(0)
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  products Product[]
+
+  @@unique([tenant_id, code])
+  @@map("units_of_measure")
+}
+
+model ProductCategory {
+  id              String            @id @default(uuid())
+  tenant_id       String            @db.VarChar(36)
+  company_id      String            @default("") @db.VarChar(36)
+  parent_id       String?
+  parent          ProductCategory?  @relation("CategoryTree", fields: [parent_id], references: [id], onDelete: SetNull)
+  children        ProductCategory[] @relation("CategoryTree")
+  name            String            @db.VarChar(150)
+  code            String?           @db.VarChar(50)
+  /// Default tax class for products in this category (fallback in tax determination)
+  tax_category_id String?           @db.VarChar(36)
+  is_active       Boolean           @default(true)
+  created_at      DateTime          @default(now())
+  updated_at      DateTime          @updatedAt
+  deleted_at      DateTime?
+
+  products Product[]
+
+  @@unique([tenant_id, company_id, code])
+  @@index([tenant_id, company_id])
+  @@map("product_categories")
+}
+
+model Product {
+  id          String           @id @default(uuid())
+  tenant_id   String           @db.VarChar(36)
+  company_id  String           @default("") @db.VarChar(36)
+  sku         String           @db.VarChar(64)
+  barcode     String?          @db.VarChar(64)
+  qr_code     String?          @db.VarChar(255)
+  name        String           @db.VarChar(255)
+  description String?          @db.Text
+  brand       String?          @db.VarChar(100)
+  /// Product image (URL or storage path) — shown on the POS terminal tiles
+  image_url   String?          @db.VarChar(500)
+  category_id String?
+  category    ProductCategory? @relation(fields: [category_id], references: [id], onDelete: SetNull)
+  uom_id      String
+  uom         UnitOfMeasure    @relation(fields: [uom_id], references: [id])
+
+  /// standard | bundle | kit | service — settings-backed string, not an enum
+  product_type String @default("standard") @db.VarChar(20)
+
+  cost_price    Decimal @default(0) @db.Decimal(18, 6)
+  selling_price Decimal @default(0) @db.Decimal(18, 4)
+
+  /// Costing method for outbound valuation: WAVG | FIFO | STANDARD
+  /// (settings-backed string; defaults from Tenant.settings.costing_method)
+  costing_method String  @default("WAVG") @db.VarChar(10)
+  /// Used when costing_method = STANDARD
+  standard_cost  Decimal @default(0) @db.Decimal(18, 6)
+
+  /// Default tax class for this product (tax determination hierarchy).
+  /// Resolves: line override → entity exemption → product → category → company.
+  tax_category_id String? @db.VarChar(36)
+
+  reorder_point Decimal  @default(0) @db.Decimal(18, 6)
+  safety_stock  Decimal  @default(0) @db.Decimal(18, 6)
+  min_stock     Decimal? @db.Decimal(18, 6)
+  max_stock     Decimal? @db.Decimal(18, 6)
+
+  // Tracking flags drive lot/serial/expiry behaviour in the inventory engine
+  track_batch  Boolean @default(false)
+  track_serial Boolean @default(false)
+  track_expiry Boolean @default(false)
+  track_lot    Boolean @default(false)
+
+  /// Controlled-substance schedule (pharmacy), e.g. CI/CII/CIII/CIV/CV.
+  /// null = not a controlled substance. Enables the controlled register.
+  controlled_schedule String? @db.VarChar(10)
+
+  /// Received stock lands in qc_hold (not available) until a QC inspection
+  /// passes it — quality gate for manufacturing / regulated goods.
+  qc_required Boolean @default(false)
+
+  /// Made-to-order recipe / menu item: holds no own stock — selling it
+  /// back-flushes (consumes) its active BOM's ingredients at point of sale.
+  is_recipe Boolean @default(false)
+
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  variants        ProductVariant[]
+  bundle_items    ProductBundleItem[] @relation("BundleParent")
+  used_in_bundles ProductBundleItem[] @relation("BundleComponent")
+
+  @@unique([tenant_id, company_id, sku])
+  @@index([tenant_id, company_id, name])
+  @@index([tenant_id, company_id, category_id])
+  @@index([tenant_id, company_id, barcode])
+  @@map("products")
+}
+
+model Supplier {
+  id         String  @id @default(uuid())
+  tenant_id  String  @db.VarChar(36)
+  company_id String  @default("") @db.VarChar(36)
+  code       String? @db.VarChar(50)
+  name       String  @db.VarChar(200)
+  email      String? @db.VarChar(200)
+  phone      String? @db.VarChar(50)
+  website    String? @db.VarChar(255)
+  address    String? @db.VarChar(255)
+  city       String? @db.VarChar(100)
+  country    String? @db.VarChar(100)
+  tax_id     String? @db.VarChar(50)
+
+  /// Settings-backed terms code, e.g. NET30 / COD
+  payment_terms  String?  @db.VarChar(50)
+  lead_time_days Int      @default(0)
+  /// 0.00–5.00 performance rating
+  rating         Decimal? @db.Decimal(3, 2)
+
+  /// Supplier qualification (pharmacy): licensed-wholesaler number + expiry.
+  /// Near-expiry licenses are surfaced for re-qualification.
+  license_no         String?   @db.VarChar(80)
+  license_expiry     DateTime?
+  /// Set when the license watcher has notified about this expiry (dedupe);
+  /// cleared when license_expiry changes so a renewal re-arms the alert.
+  license_alerted_at DateTime?
+
+  /// Tax treatment: an exempt supplier forces EXEMPT regardless of product
+  tax_exempt                  Boolean @default(false)
+  tax_exemption_no            String? @db.VarChar(60)
+  /// Default withholding tax class (PH EWT ATC) applied when we pay this supplier
+  withholding_tax_category_id String? @db.VarChar(36)
+
+  /// [{name, email, phone, role}] — table-ised when supplier portal lands
+  contacts       Json?
+  certifications Json?
+  notes          String? @db.Text
+
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  @@unique([tenant_id, company_id, code])
+  @@index([tenant_id, company_id, name])
+  @@map("suppliers")
+}
+
+model Customer {
+  id         String  @id @default(uuid())
+  tenant_id  String  @db.VarChar(36)
+  company_id String  @default("") @db.VarChar(36)
+  code       String? @db.VarChar(50)
+  name       String  @db.VarChar(200)
+  email      String? @db.VarChar(200)
+  phone      String? @db.VarChar(50)
+
+  billing_address  String? @db.VarChar(255)
+  shipping_address String? @db.VarChar(255)
+  city             String? @db.VarChar(100)
+  country          String? @db.VarChar(100)
+  tax_id           String? @db.VarChar(50)
+
+  credit_limit                Decimal @default(0) @db.Decimal(18, 4)
+  payment_terms               String? @db.VarChar(50)
+  /// Tax treatment: an exempt customer forces EXEMPT regardless of product
+  tax_exempt                  Boolean @default(false)
+  tax_exemption_no            String? @db.VarChar(60)
+  /// Creditable withholding class this customer withholds from us (PH CWT)
+  withholding_tax_category_id String? @db.VarChar(36)
+  notes                       String? @db.Text
+
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  @@unique([tenant_id, company_id, code])
+  @@index([tenant_id, company_id, name])
+  @@map("customers")
+}
+
+model Warehouse {
+  id         String   @id @default(uuid())
+  tenant_id  String   @db.VarChar(36)
+  company_id String?
+  company    Company? @relation(fields: [company_id], references: [id], onDelete: SetNull)
+  /// Soft reference to Branch (kept loose until branch RBAC migration completes)
+  branch_id  String?  @db.VarChar(36)
+
+  code    String  @db.VarChar(50)
+  name    String  @db.VarChar(150)
+  address String? @db.VarChar(255)
+  /// general | cold_storage | quarantine | transit — settings-backed
+  type    String  @default("general") @db.VarChar(30)
+
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  zones WarehouseZone[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@map("warehouses")
+}
+
+model BillOfMaterials {
+  id         String    @id @default(uuid())
+  tenant_id  String    @db.VarChar(36)
+  company_id String    @default("") @db.VarChar(36)
+  /// Finished-good product
+  product_id String    @db.VarChar(36)
+  name       String    @db.VarChar(150)
+  version    Int       @default(1)
+  is_active  Boolean   @default(true)
+  /// Output quantity per run of this BOM
+  output_qty Decimal   @default(1) @db.Decimal(18, 6)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  lines             BomLine[]
+  operations        RoutingOperation[]
+  production_orders ProductionOrder[]
+
+  @@unique([tenant_id, company_id, product_id, version])
+  @@map("bills_of_materials")
+}
+
+model BomLine {
+  id                   String          @id @default(uuid())
+  tenant_id            String          @db.VarChar(36)
+  bom_id               String
+  bom                  BillOfMaterials @relation(fields: [bom_id], references: [id], onDelete: Cascade)
+  component_product_id String          @db.VarChar(36)
+  qty                  Decimal         @db.Decimal(18, 6)
+  scrap_pct            Decimal         @default(0) @db.Decimal(5, 2)
+
+  @@index([tenant_id])
+  @@map("bom_lines")
+}
+
+model ErpDocument {
+  id          String    @id @default(uuid())
+  tenant_id   String    @db.VarChar(36)
+  company_id  String    @default("") @db.VarChar(36)
+  /// Optional link to a business record, e.g. ("PurchaseOrder", po_id)
+  entity_type String?   @db.VarChar(50)
+  entity_id   String?   @db.VarChar(36)
+  name        String    @db.VarChar(255)
+  /// Storage key/path resolved through the storage provider abstraction
+  file_path   String    @db.VarChar(500)
+  mime_type   String?   @db.VarChar(100)
+  size        Int?
+  version     Int       @default(1)
+  /// Previous version chain
+  parent_id   String?   @db.VarChar(36)
+  /// active | archived
+  status      String    @default("active") @db.VarChar(20)
+  uploaded_by String    @db.VarChar(36)
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+  deleted_at  DateTime?
+
+  @@index([tenant_id, company_id, entity_type, entity_id])
+  @@map("erp_documents")
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Restaurant POS",
+  "short_name": "POS",
+  "description": "Point of sale, tables, kitchen display and shift reports",
+  "start_url": "/pos",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#2f6b5f",
+  "icons": [
+    { "src": "/icons/pos-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/pos-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/pos-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kitchen display", "url": "/pos/kitchen", "icons": [{ "src": "/icons/pos-192.png", "sizes": "192x192" }] },
+    { "name": "Customer display", "url": "/pos/display", "icons": [{ "src": "/icons/pos-192.png", "sizes": "192x192" }] }
+  ]
+}

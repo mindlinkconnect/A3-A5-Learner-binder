@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { BinderHome } from '../../components/binder/Home';
+---
+<BaseLayout title="Today">
+  <BinderHome client:load />
+</BaseLayout>

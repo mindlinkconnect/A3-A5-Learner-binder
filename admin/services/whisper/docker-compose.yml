@@ -1,0 +1,22 @@
+# Free speech-to-text for browsers that have none of their own (Firefox, Brave, Opera): whisper.cpp runs OpenAI's open
+# Whisper model on this machine, with no API key and no audio leaving it. Start with: docker compose -f whisper/docker-compose.yml up -d
+# The first start downloads the model into a volume (base: ~140 MB; WHISPER_MODEL=small is more accurate, slower).
+# Then POST audio to http://127.0.0.1:9999/inference as multipart "file" (webm/ogg from a browser is fine) with
+# response_format=json → {"text": "..."}; also send language=en (the browser's) when known: guessing it doubles the time. It has no login (and /load swaps the model), so the port listens on this machine
+# only and browsers reach it through the backend.
+services:
+  whisper:
+    build: .
+    restart: unless-stopped
+    # The image's entrypoint is bash -c, so the script is one argument. The download is skipped once the model is there;
+    # ponytail: one cut off midway leaves a broken file, and the server then restarts in a loop: down -v fetches it again.
+    command:
+      - >-
+        ./models/download-ggml-model.sh ${WHISPER_MODEL:-base} /models &&
+        exec whisper-server -m /models/ggml-${WHISPER_MODEL:-base}.bin --host 0.0.0.0 --port 9999 -l auto --convert
+    ports:
+      - "127.0.0.1:9999:9999"
+    volumes:
+      - whisper-models:/models
+volumes:
+  whisper-models:

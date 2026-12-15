@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { ProvidersManagement } from '@tracker/ui/components/proxy/ProvidersManagement.tsx';
+---
+<BaseLayout title="Providers">
+  <ProvidersManagement client:load />
+</BaseLayout>

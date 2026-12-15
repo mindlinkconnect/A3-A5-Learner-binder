@@ -1,0 +1,65 @@
+{
+  "shell": {
+    "breadcrumb": "Ruta de navegación",
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "paidTitle": "Has alcanzado el límite de tu plan",
+    "paidBody": "Esta página es una función de pago. Mejora tu plan para seguir usándola o espera a que se renueve tu límite.",
+    "seePlans": "Ver planes",
+    "collapseMenu": "Contraer menú",
+    "supportChat": "Chat de soporte",
+    "myProfile": "Mi perfil",
+    "logout": "Cerrar sesión",
+    "toLight": "Cambiar a modo claro",
+    "toDark": "Cambiar a modo oscuro",
+    "apps": "Aplicaciones",
+    "switchAppsFailed": "No se pudo cambiar de aplicación."
+  },
+  "search": {
+    "open": "Buscar (Ctrl K)",
+    "button": "Buscar...",
+    "askAi": "Usar la asistencia de IA",
+    "askAiShort": "Preguntar a la IA",
+    "placeholder": "Busca datos a los que tienes acceso…",
+    "clear": "Borrar búsqueda",
+    "minChars": "Escribe al menos 2 caracteres para buscar…",
+    "permissionNote": "Solo aparecerán los datos a los que tienes permiso de acceso.",
+    "noResults": "Sin resultados para \"{{q}}\"",
+    "tryDifferent": "Prueba con otra palabra clave o revisa tus permisos.",
+    "footer": "Resultados según tus permisos de acceso",
+    "navigate": "navegar",
+    "openResult": "abrir",
+    "permEdit": "Editar",
+    "permArchive": "Archivar",
+    "permView": "Ver"
+  },
+  "team": {
+    "label": "Equipo",
+    "new": "Nuevo equipo",
+    "newName": "Nombre del nuevo equipo",
+    "add": "Añadir equipo",
+    "addFailed": "No se pudo añadir el equipo"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "markAllRead": "Marcar todo como leído",
+    "unread": "No leídas",
+    "read": "Leídas",
+    "archived": "Archivadas",
+    "all": "Todas",
+    "emptyUnread": "¡Estás al día!",
+    "emptyArchived": "Nada archivado.",
+    "empty": "No hay notificaciones.",
+    "viewAll": "Ver todas las notificaciones",
+    "open": "Abrir",
+    "markRead": "Marcar como leída",
+    "archive": "Archivar",
+    "unarchive": "Desarchivar"
+  },
+  "language": {
+    "title": "Idioma",
+    "desc": "El idioma de los menús y mensajes de la aplicación. Te acompaña en todos tus dispositivos.",
+    "label": "Idioma",
+    "saved": "Idioma guardado."
+  }
+}

@@ -1,0 +1,80 @@
+﻿---
+import '@tracker/ui/styles/global.css';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Authenticating...</title>
+  </head>
+  <body class="min-h-screen bg-muted flex items-center justify-center">
+    <div id="status" class="text-muted-foreground text-sm">Completing sign in...</div>
+    <script>
+      import { useAuthStore } from '@tracker/ui/store/useAuthStore.ts';
+      import axios from 'axios';
+      import { authHandoffUrl } from '@tracker/ui/lib/auth-handoff.ts';
+      import { appHost } from '@tracker/ui/lib/app-hosts.ts';
+      import { readPickedApps } from '../../../lib/picked-apps';
+      const backendApi = axios.create({ baseURL: import.meta.env.PUBLIC_API_URL || 'http://localhost:4000', headers: { 'Content-Type': 'application/json' } });
+      const APP_DOMAIN = import.meta.env.PUBLIC_APP_DOMAIN || 'workstation.test';
+      const LOGIN_WITH_PROVIDER = `
+        mutation LoginWithProvider($provider: OAuthProviderType!, $provider_id: String!, $email: String!, $first_name: String!, $last_name: String!, $access_token: String!, $avatar_url: String, $bio: String, $location: String, $company: String, $blog: String, $group_ids: [String!], $signup: Boolean, $site_code: String) {
+          loginWithProvider(provider: $provider, provider_id: $provider_id, email: $email, first_name: $first_name, last_name: $last_name, access_token: $access_token, avatar_url: $avatar_url, bio: $bio, location: $location, company: $company, blog: $blog, group_ids: $group_ids, signup: $signup, site_code: $site_code) {
+            token
+            user { id email firstName lastName role_id permission_id }
+          }
+        }
+      `;
+      async function handleCallback() {
+        const code = new URLSearchParams(window.location.search).get('code');
+        if (!code) { window.location.replace('/'); return; }
+        try {
+          const { protocol, hostname, port } = window.location;
+          const portSuffix = port ? `:${port}` : '';
+          const redirectUri = `${protocol}//${hostname}${portSuffix}/auth/github/callback`;
+          const res = await backendApi.post('/auth/github/token', { code, redirect_uri: redirectUri });
+          const { access_token, user: ghUser, primaryEmail } = res.data;
+          const [firstName, ...rest] = (ghUser.name || ghUser.login).split(' ');
+          const response = await backendApi.post('/graphql', {
+            query: LOGIN_WITH_PROVIDER,
+            variables: {
+              provider: 'github',
+              provider_id: String(ghUser.id),
+              email: primaryEmail,
+              first_name: firstName,
+              last_name: rest.join(' ') || '',
+              access_token,
+              avatar_url: ghUser.avatar_url || null,
+              bio: ghUser.bio || null,
+              location: ghUser.location || null,
+              company: ghUser.company || null,
+              blog: ghUser.blog || null,
+              ...readPickedApps(),
+            },
+          });
+          if (response.data.errors) throw new Error(response.data.errors[0]?.message);
+          const { token, user } = response.data.data.loginWithProvider;
+          useAuthStore.getState().setAuth(user, token);
+          const appDomain = import.meta.env.PUBLIC_APP_DOMAIN || 'workstation.test';
+          const rootOrigin = `${protocol}//${import.meta.env.PUBLIC_LOGIN_HOST || appDomain}${portSuffix}`;
+          if (user.role_id) {
+            const domainRes = await backendApi.post('/graphql', { query: 'query { myGroupDomain }' }, { headers: { Authorization: `Bearer ${token}` } });
+            const domain = domainRes.data?.data?.myGroupDomain ?? null;
+            if (domain) {
+              const target = await authHandoffUrl(`${protocol}//${appHost(domain, appDomain)}${portSuffix}`, token);
+              window.location.replace(target);
+              return;
+            }
+          }
+          const rootRedirect = await authHandoffUrl(rootOrigin, token);
+          window.location.replace(rootRedirect);
+        } catch (e: any) {
+          const msg = e?.response?.data?.error || e?.response?.data?.errors?.[0]?.message || e?.message || String(e);
+          console.error('[GitHub OAuth] failed:', msg, e);
+          document.getElementById('status')!.textContent = `Authentication failed: ${msg}`;
+          setTimeout(() => { window.location.href = '/login'; }, 4000);
+        }
+      }
+      handleCallback();
+    </script>
+  </body>
+</html>

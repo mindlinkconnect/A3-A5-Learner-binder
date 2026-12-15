@@ -1,0 +1,49 @@
+# The phone app's over-the-air update: every push to main that changes mobile/ publishes one to the preview channel.
+# Installed preview builds (npx eas-cli@latest build --profile preview) download it when they start and run it on the
+# next start. It reaches only builds with the same native code (app.json runtimeVersion: fingerprint): a new native
+# library or setting needs a new build (mobile/BUILDING.md). Not built from ci.yml's APK: that one has no channel.
+# Needs the repository secret EXPO_TOKEN (expo.dev > Account settings > Access tokens). The server address and
+# EXPO_PUBLIC_API_SERVICES come from the EAS environment "preview".
+name: phone app update
+
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/**']
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: phone app update (preview channel)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      # Through the environment, never pasted into the script: a commit message is untrusted text.
+      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+    steps:
+      - name: Expo token
+        working-directory: .
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Set the repository secret EXPO_TOKEN (Settings -> Secrets and variables -> Actions) to an Expo access token."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Publish the update
+        run: |
+          message="$(printf '%s' "${COMMIT_MESSAGE:-manual update}" | head -n 1)"
+          npx eas-cli@latest update --channel preview --environment preview --non-interactive --message "$message"

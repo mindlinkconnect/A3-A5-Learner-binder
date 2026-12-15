@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { BinderObservations } from '../../components/binder/Observations';
+---
+<BaseLayout title="Observations">
+  <BinderObservations client:only="react" />
+</BaseLayout>

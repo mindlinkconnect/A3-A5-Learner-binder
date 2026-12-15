@@ -1,0 +1,14 @@
+---
+// For the screens that install as an app (till, kitchen, customer display, driver): the manifest, the service worker
+// (public/sw.js, production builds only so it never caches the dev server) and the browser's install offer, kept for
+// the Install button (InstallApp.tsx) because it can fire before the page's components start.
+const { manifest = '/manifest.webmanifest', icon = '/icons/pos-192.png' } = Astro.props;
+---
+<link rel="manifest" href={manifest} />
+<meta name="theme-color" content="#2f6b5f" />
+<link rel="apple-touch-icon" href={icon} />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<script is:inline>
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installPrompt = e; window.dispatchEvent(new Event('install-ready')); });
+</script>
+{import.meta.env.PROD && <script is:inline>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>}

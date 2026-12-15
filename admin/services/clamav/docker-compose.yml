@@ -1,0 +1,15 @@
+# Virus scanning for therapy uploads (backend/src/lib/clamav.ts): clamd checks each file while it streams in.
+# Start with: docker compose -f clamav/docker-compose.yml up -d, then CLAMAV_URL=127.0.0.1:3310 in backend/.env.
+# The first start downloads the virus signatures into a volume (a few hundred MB); clamd answers once they're loaded.
+# Its defaults already allow 100 MB per stream, the same as the backend's upload limit. It has no login, so the port
+# listens on this machine only and only the backend talks to it.
+services:
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3310:3310"
+    volumes:
+      - clamav-db:/var/lib/clamav
+volumes:
+  clamav-db:

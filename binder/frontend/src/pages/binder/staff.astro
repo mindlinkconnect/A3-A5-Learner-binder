@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@tracker/ui/layouts/BaseLayout.astro';
+import { BinderStaff } from '../../components/binder/Staff';
+---
+<BaseLayout title="Staff & roles">
+  <BinderStaff client:only="react" />
+</BaseLayout>

@@ -1,0 +1,65 @@
+{
+  "shell": {
+    "breadcrumb": "Landas ng pahina",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "paidTitle": "Naabot mo na ang limitasyon ng iyong plano",
+    "paidBody": "Bayad na feature ang pahinang ito. I-upgrade ang iyong plano para patuloy itong magamit, o hintaying mag-refill ang iyong limitasyon.",
+    "seePlans": "Tingnan ang mga plano",
+    "collapseMenu": "Itago ang menu",
+    "supportChat": "Support Chat",
+    "myProfile": "Aking Profile",
+    "logout": "Mag-logout",
+    "toLight": "Lumipat sa light mode",
+    "toDark": "Lumipat sa dark mode",
+    "apps": "Mga App",
+    "switchAppsFailed": "Hindi mailipat ang app."
+  },
+  "search": {
+    "open": "Maghanap (Ctrl K)",
+    "button": "Maghanap...",
+    "askAi": "Gamitin ang AI Assistance",
+    "askAiShort": "Magtanong sa AI",
+    "placeholder": "Hanapin ang datos na may access ka…",
+    "clear": "I-clear ang paghahanap",
+    "minChars": "Mag-type ng hindi bababa sa 2 character para maghanap…",
+    "permissionNote": "Lalabas lamang ang datos na may pahintulot kang makita.",
+    "noResults": "Walang resulta para sa \"{{q}}\"",
+    "tryDifferent": "Sumubok ng ibang keyword o tingnan ang iyong mga pahintulot.",
+    "footer": "Mga resulta batay sa iyong mga pahintulot",
+    "navigate": "lumipat",
+    "openResult": "buksan",
+    "permEdit": "I-edit",
+    "permArchive": "I-archive",
+    "permView": "Tingnan"
+  },
+  "team": {
+    "label": "Team",
+    "new": "Bagong team",
+    "newName": "Pangalan ng bagong team",
+    "add": "Idagdag ang team",
+    "addFailed": "Hindi maidagdag ang team"
+  },
+  "notifications": {
+    "title": "Mga Notification",
+    "markAllRead": "Markahang nabasa lahat",
+    "unread": "Hindi pa nababasa",
+    "read": "Nabasa na",
+    "archived": "Naka-archive",
+    "all": "Lahat",
+    "emptyUnread": "Wala ka nang hindi nababasa!",
+    "emptyArchived": "Walang naka-archive.",
+    "empty": "Walang notification.",
+    "viewAll": "Tingnan lahat ng notification",
+    "open": "Buksan",
+    "markRead": "Markahang nabasa",
+    "archive": "I-archive",
+    "unarchive": "Alisin sa archive"
+  },
+  "language": {
+    "title": "Wika",
+    "desc": "Ang wika ng mga menu at mensahe ng app. Susundan ka nito sa bawat device.",
+    "label": "Wika",
+    "saved": "Nai-save ang wika."
+  }
+}
